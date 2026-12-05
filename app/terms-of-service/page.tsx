@@ -1,47 +1,41 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Arutech Consultancy Services LLP",
-  description: "Terms of Service for Arutech Consultancy Services LLP — the rules and conditions governing use of our website and services.",
-};
+export const metadata: Metadata = pageMeta({
+  path: "/terms-of-service",
+  title: "Terms of Service",
+  description:
+    "Terms of Service for Arutech Consultancy Services LLP — the rules and conditions governing use of our website and services.",
+});
 
 export default function TermsOfService() {
   const updated = "April 4, 2026";
 
   return (
-    <div className="min-h-screen bg-navy-950">
-      {/* Header */}
-      <div className="border-b border-slate-800/60 bg-navy-900/60 backdrop-blur">
-        <div className="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Back to Home
-          </Link>
-          <span className="text-xs text-slate-600 font-mono">arutechconsultancy.com</span>
-        </div>
-      </div>
+    <div className="min-h-screen bg-white">
+      <Navbar />
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-6 py-16">
+      <div className="max-w-4xl mx-auto px-6 pt-32 pb-16">
         {/* Title */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-400/10 border border-teal-400/20 mb-5">
-            <span className="text-xs font-mono text-teal-400 tracking-wide">LEGAL</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200 mb-5">
+            <span className="text-xs font-mono text-teal-700 tracking-wide">LEGAL</span>
           </div>
-          <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 tracking-tight">
+          <h1 className="font-display text-4xl lg:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
             Terms of Service
           </h1>
-          <p className="text-slate-400 text-sm">Last updated: {updated}</p>
+          <p className="text-gray-600 text-sm">Last updated: {updated}</p>
         </div>
 
-        <div className="space-y-10 text-slate-400 text-sm leading-relaxed">
+        <div className="space-y-10 text-gray-600 text-sm leading-relaxed">
 
           <Section title="1. Acceptance of Terms">
             <p>
-              By accessing or using the website at <strong className="text-white">arutechconsultancy.com</strong> (&quot;the Website&quot;) or engaging the services of Arutech Consultancy Services LLP (&quot;Arutech&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;).
+              By accessing or using the website at <strong className="text-gray-900">arutechconsultancy.com</strong> (&quot;the Website&quot;) or engaging the services of Arutech Consultancy Services LLP (&quot;Arutech&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;).
             </p>
             <p>
               If you do not agree with any part of these Terms, please do not use our website or services. These Terms apply to all visitors, users, and clients.
@@ -57,7 +51,7 @@ export default function TermsOfService() {
               <li>Mobile application development (React Native — Android)</li>
             </ul>
             <p>
-              We also develop and operate software products including <strong className="text-white">Freenoo</strong> (freenoo.com), <strong className="text-white">Instachat</strong>, and <strong className="text-white">Moneto AI Terminal</strong>. Each product may have its own supplementary terms.
+              We also develop and operate software products including <strong className="text-gray-900">Freenoo</strong> (freenoo.com), <strong className="text-gray-900">Instachat</strong>, and <strong className="text-gray-900">Moneto AI Terminal</strong>. Each product may have its own supplementary terms.
             </p>
           </Section>
 
@@ -105,7 +99,7 @@ export default function TermsOfService() {
               Submitting our contact form does not create a client relationship or any contractual obligation on either party. It is an expression of interest only. An engagement begins only upon execution of a formal written agreement.
             </p>
             <p>
-              By submitting the contact form you consent to us processing your submitted data (name, email, message) as described in our <Link href="/privacy-policy" className="text-accent-400 hover:text-accent-300">Privacy Policy</Link>.
+              By submitting the contact form you consent to us processing your submitted data (name, email, message) as described in our <Link href="/privacy-policy" className="text-orange-600 hover:text-orange-700">Privacy Policy</Link>.
             </p>
           </Section>
 
@@ -135,7 +129,7 @@ export default function TermsOfService() {
 
           <Section title="10. Governing Law">
             <p>
-              These Terms shall be governed by and construed in accordance with the laws of <strong className="text-white">India</strong>. Any disputes arising under or in connection with these Terms shall be subject to the exclusive jurisdiction of the courts of India.
+              These Terms shall be governed by and construed in accordance with the laws of <strong className="text-gray-900">India</strong>. Any disputes arising under or in connection with these Terms shall be subject to the exclusive jurisdiction of the courts of India.
             </p>
           </Section>
 
@@ -150,17 +144,18 @@ export default function TermsOfService() {
 
           <Section title="12. Contact Us">
             <p>If you have any questions about these Terms of Service, please contact us:</p>
-            <div className="mt-4 p-5 rounded-xl bg-navy-800/40 border border-slate-700/40">
-              <p className="font-semibold text-white mb-1">Arutech Consultancy Services LLP</p>
-              <p>Email: <a href="mailto:hello@arutechconsultancy.com" className="text-accent-400 hover:text-accent-300">hello@arutechconsultancy.com</a></p>
-              <p>Website: <a href="https://arutechconsultancy.com" className="text-accent-400 hover:text-accent-300">arutechconsultancy.com</a></p>
-              <p>Facebook: <a href="https://www.facebook.com/arutechconsultancy" className="text-accent-400 hover:text-accent-300">facebook.com/arutechconsultancy</a></p>
-              <p>YouTube: <a href="https://www.youtube.com/@ArutechConsultancy" className="text-accent-400 hover:text-accent-300">youtube.com/@ArutechConsultancy</a></p>
+            <div className="mt-4 p-5 rounded-xl bg-gray-50 border border-gray-200">
+              <p className="font-semibold text-gray-900 mb-1">Arutech Consultancy Services LLP</p>
+              <p>Email: <a href="mailto:hello@arutechconsultancy.com" className="text-orange-600 hover:text-orange-700">hello@arutechconsultancy.com</a></p>
+              <p>Website: <a href="https://arutechconsultancy.com" className="text-orange-600 hover:text-orange-700">arutechconsultancy.com</a></p>
+              <p>Facebook: <a href="https://www.facebook.com/arutechconsultancy" className="text-orange-600 hover:text-orange-700">facebook.com/arutechconsultancy</a></p>
+              <p>YouTube: <a href="https://www.youtube.com/@ArutechConsultancyServices" className="text-orange-600 hover:text-orange-700">youtube.com/@ArutechConsultancyServices</a></p>
             </div>
           </Section>
 
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
@@ -168,10 +163,10 @@ export default function TermsOfService() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-4">
-      <h2 className="font-display text-xl font-semibold text-white border-b border-slate-800/60 pb-2">
+      <h2 className="font-display text-xl font-semibold text-gray-900 border-b border-gray-200 pb-2">
         {title}
       </h2>
-      <div className="space-y-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_li]:text-slate-400">
+      <div className="space-y-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_li]:text-gray-600">
         {children}
       </div>
     </div>
@@ -179,5 +174,5 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function SubHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="font-semibold text-slate-300 text-sm mt-4">{children}</h3>;
+  return <h3 className="font-semibold text-gray-700 text-sm mt-4">{children}</h3>;
 }

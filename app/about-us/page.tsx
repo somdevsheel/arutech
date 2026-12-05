@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingTab from "@/components/FloatingTab";
 import Contact from "@/components/sections/contact";
 
-export const metadata: Metadata = {
-  title: "About Us | Arutech Consultancy Services LLP",
+export const metadata: Metadata = pageMeta({
+  path: "/about-us",
+  title: "About Us",
   description:
-    "Founded in March 2025, Arutech Consultancy Services LLP has delivered 21+ projects in AI, Mobile Apps, Web Development, Automation, Google Ads and Digital Marketing across India.",
-  alternates: { canonical: "https://arutechconsultancy.com/about-us" },
-};
+    "Founded in March 2025, Arutech Consultancy Services LLP has delivered 21+ projects in AI, apps, web, automation and digital marketing across India.",
+});
 
 const values = [
   { icon: "⚡", title: "Strategic Execution", description: "We move fast because we plan properly. Every sprint is grounded in architecture that was thought through before code was written." },
@@ -29,7 +30,7 @@ export default function AboutUs() {
       <section className="pt-32 pb-20 px-6 bg-gradient-to-br from-orange-50 via-white to-amber-50/40">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 border border-orange-200 mb-6">
-            <span className="text-xs font-mono text-orange-600 tracking-widest font-semibold uppercase">About Us</span>
+            <span className="text-xs font-mono text-orange-700 tracking-widest font-semibold uppercase">About Us</span>
           </div>
           <h1 className="font-display text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6 tracking-tight">
             Build Smart.{" "}
@@ -45,7 +46,7 @@ export default function AboutUs() {
       <section className="py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="text-xs font-mono text-orange-500 uppercase tracking-widest font-semibold">Our Mission</span>
+            <span className="text-xs font-mono text-orange-700 uppercase tracking-widest font-semibold">Our Mission</span>
             <h2 className="font-display text-4xl font-bold text-gray-900 mt-3 mb-5 leading-tight">
               Smarter digital solutions for businesses that want to grow fast.
             </h2>
@@ -76,7 +77,7 @@ export default function AboutUs() {
       <section className="py-20 px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-mono text-orange-500 uppercase tracking-widest font-semibold">We Stand For!</span>
+            <span className="text-xs font-mono text-orange-700 uppercase tracking-widest font-semibold">We Stand For!</span>
             <h2 className="font-display text-4xl font-bold text-gray-900 mt-3">Our Values</h2>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">

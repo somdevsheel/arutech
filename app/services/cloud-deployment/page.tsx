@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/navbar";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, serviceSchema, breadcrumbSchema } from "@/lib/seo";
 import Footer from "@/components/footer";
 import FloatingTab from "@/components/FloatingTab";
 import Contact from "@/components/sections/contact";
 
-export const metadata: Metadata = {
-  title: "Cloud Deployment & DevOps Services India | AWS, GCP, Azure",
-  description: "Deploy, scale, and manage your applications on cloud with expert Cloud Deployment and DevOps services by Arutech. AWS, Google Cloud, Azure, Docker, Kubernetes, CI/CD pipelines, and infrastructure automation.",
+const PATH = "/services/cloud-deployment";
+const TITLE = "Cloud & DevOps Services – AWS, GCP, Azure";
+const DESCRIPTION =
+  "Deploy and scale on AWS, Google Cloud or Azure with Arutech. Docker, Kubernetes, CI/CD pipelines and infrastructure automation.";
+
+export const metadata: Metadata = pageMeta({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ["Cloud Deployment", "Cloud Services India", "AWS Deployment", "Google Cloud Platform", "Azure Deployment", "DevOps Services", "Docker Kubernetes", "CI/CD Pipeline", "Cloud Infrastructure", "Cloud Migration", "DevOps Consulting India"],
-  alternates: { canonical: "https://arutechconsultancy.com/services/cloud-deployment" },
-};
+});
 
 const whyCloud = [
   { icon: "⚡", title: "Scale Instantly", desc: "Automatically scale your infrastructure up or down based on real-time demand — so your app handles traffic spikes without performance degradation or over-provisioning." },
@@ -62,6 +69,12 @@ const faqs = [
 export default function CloudDeployment() {
   return (
     <main className="bg-white">
+      <JsonLd
+        data={[
+          serviceSchema({ path: PATH, name: "Cloud Deployment", serviceType: "Cloud Deployment and DevOps", description: DESCRIPTION }),
+          breadcrumbSchema([["Home", "/"], ["Services", "/#services"], ["Cloud Deployment", PATH]]),
+        ]}
+      />
       <Navbar />
       <FloatingTab />
 
@@ -75,7 +88,7 @@ export default function CloudDeployment() {
             Deploy Faster. Scale Smarter with{" "}
             <span className="text-sky-500">Expert Cloud & DevOps</span>
           </h1>
-          <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-8 text-justify">
+          <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-8">
             Build reliable, scalable cloud infrastructure on AWS, GCP, or Azure — with containerisation, CI/CD automation, Kubernetes orchestration, and cloud migration expertise that helps your applications perform at any scale.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -96,14 +109,14 @@ export default function CloudDeployment() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono text-sky-500 uppercase tracking-widest font-semibold">Why Cloud?</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Why Move to the Cloud?</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">Cloud infrastructure gives modern businesses the agility to scale, the security to comply, and the cost-efficiency to grow — without the overhead of managing physical servers or on-premise data centres.</p>
+            <p className="text-gray-600 leading-relaxed">Cloud infrastructure gives modern businesses the agility to scale, the security to comply, and the cost-efficiency to grow — without the overhead of managing physical servers or on-premise data centres.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {whyCloud.map((r) => (
               <div key={r.title} className="p-6 rounded-2xl bg-sky-50 border border-sky-100 hover:shadow-md transition-shadow">
                 <div className="text-3xl mb-4">{r.icon}</div>
                 <h3 className="font-display text-base font-bold text-gray-900 mb-2">{r.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed text-justify">{r.desc}</p>
+                <p className="text-gray-600 text-sm leading-relaxed">{r.desc}</p>
               </div>
             ))}
           </div>
@@ -116,14 +129,14 @@ export default function CloudDeployment() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono text-sky-500 uppercase tracking-widest font-semibold">What We Do</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Cloud & DevOps Services We Offer</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">From initial cloud architecture and containerisation to CI/CD automation and 24/7 monitoring, we manage the full spectrum of cloud deployment and DevOps engineering for your applications.</p>
+            <p className="text-gray-600 leading-relaxed">From initial cloud architecture and containerisation to CI/CD automation and 24/7 monitoring, we manage the full spectrum of cloud deployment and DevOps engineering for your applications.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {ourServices.map((s) => (
               <div key={s.title} className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
                 <div className="text-3xl mb-3">{s.icon}</div>
                 <h3 className="font-display text-base font-bold text-gray-900 mb-2">{s.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed text-justify">{s.desc}</p>
+                <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -136,7 +149,7 @@ export default function CloudDeployment() {
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-mono text-sky-500 uppercase tracking-widest font-semibold">Technologies</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Cloud Platforms & Tools We Use</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">We work with the leading cloud platforms and DevOps toolchain to deliver robust, maintainable, and cost-effective infrastructure solutions.</p>
+            <p className="text-gray-600 leading-relaxed">We work with the leading cloud platforms and DevOps toolchain to deliver robust, maintainable, and cost-effective infrastructure solutions.</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {platforms.map((p) => (
@@ -155,14 +168,14 @@ export default function CloudDeployment() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono text-sky-400 uppercase tracking-widest font-semibold">How We Work</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">Our Cloud Deployment Process</h2>
-            <p className="text-gray-400 leading-relaxed text-justify">Our structured approach covers everything from infrastructure design and containerisation to CI/CD automation and go-live monitoring — ensuring smooth, reliable deployments every time.</p>
+            <p className="text-gray-400 leading-relaxed">Our structured approach covers everything from infrastructure design and containerisation to CI/CD automation and go-live monitoring — ensuring smooth, reliable deployments every time.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {process.map((step) => (
               <div key={step.num} className="p-6 rounded-2xl bg-white/5 border border-white/10">
                 <span className="font-mono text-2xl font-bold text-sky-400">{step.num}</span>
                 <h3 className="font-display text-base font-bold text-white mt-2 mb-2">{step.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed text-justify">{step.desc}</p>
+                <p className="text-gray-400 text-sm leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -175,7 +188,7 @@ export default function CloudDeployment() {
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-mono text-sky-500 uppercase tracking-widest font-semibold">Industries</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Industries We Deploy For</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">We deploy cloud infrastructure for businesses across industries — from early-stage startups needing their first production environment to enterprises migrating complex workloads.</p>
+            <p className="text-gray-600 leading-relaxed">We deploy cloud infrastructure for businesses across industries — from early-stage startups needing their first production environment to enterprises migrating complex workloads.</p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {industries.map((ind) => (
@@ -191,7 +204,7 @@ export default function CloudDeployment() {
           <div className="text-center mb-12">
             <span className="text-xs font-mono text-sky-500 uppercase tracking-widest font-semibold">FAQ</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Frequently Asked Questions</h2>
-            <p className="text-gray-600 text-justify">Common questions about cloud platforms, Docker vs Kubernetes, CI/CD pipelines, migration strategies, and post-deployment support.</p>
+            <p className="text-gray-600">Common questions about cloud platforms, Docker vs Kubernetes, CI/CD pipelines, migration strategies, and post-deployment support.</p>
           </div>
           <div className="space-y-3">
             {faqs.map((faq) => (
@@ -200,7 +213,7 @@ export default function CloudDeployment() {
                   {faq.q}
                   <svg className="w-5 h-5 text-sky-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                 </summary>
-                <p className="px-5 pb-5 text-gray-600 text-sm leading-relaxed text-justify">{faq.a}</p>
+                <p className="px-5 pb-5 text-gray-600 text-sm leading-relaxed">{faq.a}</p>
               </details>
             ))}
           </div>

@@ -2,7 +2,7 @@
 // Used by the navbar dropdown, /products, /products/[slug] and
 // /products/[slug]/privacy-policy. Add a new app here and every page picks it up.
 
-export type ProductStatus = "live" | "in-development" | "coming-soon";
+export type ProductStatus = "live" | "open-source" | "in-development" | "coming-soon";
 
 export type PolicySection = {
   title: string;
@@ -20,10 +20,18 @@ export type Product = {
   tagline: string;
   status: ProductStatus;
   /** Tailwind color family used for accents (must be one used elsewhere so classes are generated). */
-  accent: "orange" | "pink" | "violet" | "teal";
+  accent: "orange" | "pink" | "violet" | "teal" | "indigo";
   /** App icon (e.g. from the Play listing). Falls back to the first letter of the name. */
   iconUrl?: string;
   description: string;
+  /** Search-result title (without the " | Arutech" suffix), ideally under 50 chars. */
+  seoTitle: string;
+  /** Search-result description, under 160 chars. */
+  seoDescription: string;
+  /** schema.org applicationCategory, e.g. "PhotographyApplication". */
+  appCategory: string;
+  /** schema.org operatingSystem, e.g. "Android" or "Web, Android". */
+  os: string;
   features: { title: string; description: string }[];
   howItWorks: string[];
   tags: string[];
@@ -32,7 +40,15 @@ export type Product = {
     website?: string;
     playStore?: string;
     indusStore?: string;
+    /** Live, try-it-now demo (e.g. a Hugging Face Space). */
+    demo?: string;
+    huggingFace?: string;
+    github?: string;
   };
+  /** Headline numbers shown as tiles on the product page. */
+  stats?: { value: string; label: string }[];
+  /** Shown in the Privacy box instead of a policy link, for products that collect nothing. */
+  privacyNote?: string;
   /** Present only once the app has a published privacy policy. */
   privacyPolicy?: {
     lastUpdated: string;
@@ -42,6 +58,7 @@ export type Product = {
 
 export const statusLabel: Record<ProductStatus, string> = {
   live: "Live",
+  "open-source": "Open Source",
   "in-development": "In Development",
   "coming-soon": "Coming Soon",
 };
@@ -50,6 +67,10 @@ export const products: Product[] = [
   {
     slug: "gps-camera",
     name: "GPS Camera",
+    seoTitle: "GPS Camera – Location Stamp Photo App",
+    seoDescription: "Free Android camera that stamps photos with GPS coordinates, address, date and time. No account, no ads, no tracking. Get it on Google Play.",
+    appCategory: "PhotographyApplication",
+    os: "Android",
     tagline: "Stamp photos with GPS location, address, date and time",
     status: "live",
     accent: "teal",
@@ -149,6 +170,10 @@ export const products: Product[] = [
   {
     slug: "freenoo",
     name: "Freenoo",
+    seoTitle: "Freenoo – Free PDF Tools Online & Android",
+    seoDescription: "25+ free PDF tools: convert, compress, merge, split, edit and e-sign PDFs. No sign-up, no watermarks. On the web and Android.",
+    appCategory: "UtilitiesApplication",
+    os: "Web, Android",
     tagline: "25+ free PDF tools — no sign-up, no watermarks",
     status: "live",
     accent: "orange",
@@ -173,7 +198,7 @@ export const products: Product[] = [
     links: {
       website: "https://freenoo.com",
       playStore: "https://play.google.com/store/apps/details?id=com.freenoo.app",
-      indusStore: "https://indusapp.store/w4qowwp6",
+      // indusStore: "https://indusapp.store/w4qowwp6", // listing returns 410 Gone (checked 2026-12-05) — restore when live again
     },
     privacyPolicy: {
       lastUpdated: "November 16, 2026",
@@ -244,8 +269,53 @@ export const products: Product[] = [
     },
   },
   {
+    slug: "prajna-ai",
+    name: "Prajna AI",
+    seoTitle: "Prajna AI – 124M LLM Trained From Scratch",
+    seoDescription: "A 124M-parameter English + Hinglish chat model trained from scratch on free GPUs. Try the in-browser demo or get the open-source weights.",
+    appCategory: "DeveloperApplication",
+    os: "Web",
+    tagline: "A 124M-parameter LLM trained from scratch — English + Hinglish chat",
+    status: "open-source",
+    accent: "indigo",
+    description:
+      "Prajna AI is a LLaMA-style language model we built and trained from scratch in PyTorch. It was pretrained on 1.92 billion tokens of educational web text, extended to a 4,096-token context with India-focused text, and fine-tuned into an English + Hinglish chat assistant — using only free Kaggle GPUs, at a compute cost of $0. Try it in your browser: the model runs entirely on your device.",
+    features: [
+      { title: "Built From Scratch", description: "Our own decoder-only Transformer in PyTorch — RoPE, RMSNorm, SwiGLU — not a fine-tune of someone else's model." },
+      { title: "English + Hinglish Chat", description: "Fine-tuned on 485K conversations, including romanised Hinglish, so it can reply the way many Indians actually type." },
+      { title: "4K Context, India Focus", description: "Context extended from 1,024 to 4,096 tokens on India-focused English text from Sangraha and Wikipedia." },
+      { title: "Runs in Your Browser", description: "The demo downloads the model once (163 MB) and runs it locally with Transformers.js — your chats never leave your device." },
+      { title: "$0 Compute", description: "About 43 hours on Kaggle's free 2x T4 GPUs, with a training schedule that fits each 12-hour session." },
+      { title: "Open Source", description: "Code, training notebooks and both models are public under the Apache-2.0 licence." },
+    ],
+    howItWorks: [
+      "Pretraining: the model learned language from 1.92B tokens of FineWeb-Edu educational text.",
+      "Context extension: trained further on 580M tokens of India-focused text, growing its memory from 1,024 to 4,096 tokens.",
+      "Chat fine-tuning: taught to follow instructions on 485K English and Hinglish conversations.",
+      "Export & demo: converted to the standard Hugging Face format and published with an in-browser chat demo.",
+    ],
+    tags: ["PyTorch", "LLaMA Architecture", "Trained From Scratch", "Hinglish", "Hugging Face", "Open Source"],
+    stats: [
+      { value: "124M", label: "Parameters" },
+      { value: "1.92B", label: "Training tokens" },
+      { value: "4K", label: "Context length" },
+      { value: "$0", label: "Compute cost" },
+    ],
+    links: {
+      demo: "https://huggingface.co/spaces/somdevsheel/prajna-ai-124m-chat-demo",
+      huggingFace: "https://huggingface.co/somdevsheel/prajna-ai-124m-chat",
+      github: "https://github.com/somdevsheel/train_llm",
+    },
+    privacyNote:
+      "The demo runs the model entirely in your browser. Your messages are not sent to Arutech or stored anywhere; the demo page itself is hosted by Hugging Face.",
+  },
+  {
     slug: "instachat",
     name: "Instachat",
+    seoTitle: "Instachat – Android Social & Chat App",
+    seoDescription: "Instachat is a native Android social app by Arutech: real-time chat, reels, photo posts and stories in one fast app. Coming soon.",
+    appCategory: "SocialNetworkingApplication",
+    os: "Android",
     tagline: "A native Android social app — chat, reels, posts and stories",
     status: "in-development",
     accent: "pink",
@@ -268,6 +338,10 @@ export const products: Product[] = [
   {
     slug: "moneto",
     name: "Moneto AI Terminal",
+    seoTitle: "Moneto AI Terminal – AI Finance Platform",
+    seoDescription: "Moneto AI Terminal is an AI-native financial intelligence platform that brings clarity to complex financial data in a terminal-style interface.",
+    appCategory: "FinanceApplication",
+    os: "Web",
     tagline: "AI-native financial intelligence for individuals and teams",
     status: "coming-soon",
     accent: "violet",
@@ -297,10 +371,22 @@ export const accentClasses: Record<Product["accent"], { text: string; bg: string
   pink: { text: "text-pink-500", bg: "bg-pink-100", border: "border-pink-200", button: "bg-pink-500 hover:bg-pink-600" },
   violet: { text: "text-violet-500", bg: "bg-violet-100", border: "border-violet-200", button: "bg-violet-500 hover:bg-violet-600" },
   teal: { text: "text-teal-600", bg: "bg-teal-100", border: "border-teal-200", button: "bg-teal-600 hover:bg-teal-700" },
+  indigo: { text: "text-indigo-600", bg: "bg-indigo-100", border: "border-indigo-200", button: "bg-indigo-600 hover:bg-indigo-700" },
 };
 
 export const statusClasses: Record<ProductStatus, string> = {
   live: "bg-emerald-100 text-emerald-700 border-emerald-200",
+  "open-source": "bg-indigo-100 text-indigo-700 border-indigo-200",
   "in-development": "bg-pink-100 text-pink-600 border-pink-200",
   "coming-soon": "bg-violet-100 text-violet-600 border-violet-200",
 };
+
+/** Public external links for a product (store, website, demo), in display order. */
+export function productLinks(p: Product): { label: string; href: string; type: string }[] {
+  const out: { label: string; href: string; type: string }[] = [];
+  if (p.links.playStore) out.push({ label: "Google Play", href: p.links.playStore, type: "google_play" });
+  if (p.links.indusStore) out.push({ label: "Indus Appstore", href: p.links.indusStore, type: "indus_appstore" });
+  if (p.links.website) out.push({ label: "Website", href: p.links.website, type: "website" });
+  if (p.links.demo) out.push({ label: "Live Demo", href: p.links.demo, type: "demo" });
+  return out;
+}

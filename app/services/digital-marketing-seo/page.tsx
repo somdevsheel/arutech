@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/navbar";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, serviceSchema, breadcrumbSchema } from "@/lib/seo";
 import Footer from "@/components/footer";
 import FloatingTab from "@/components/FloatingTab";
 import Contact from "@/components/sections/contact";
 
-export const metadata: Metadata = {
-  title: "Digital Marketing & SEO Agency India | Content Marketing & Lead Generation",
-  description: "Drive organic growth and qualified leads with expert Digital Marketing and SEO services by Arutech. Technical SEO, local SEO, content marketing, link building, and data-driven strategies that rank your business higher on Google.",
+const PATH = "/services/digital-marketing-seo";
+const TITLE = "Digital Marketing & SEO Services India";
+const DESCRIPTION =
+  "Grow organic traffic and leads with Arutech: technical and local SEO, content marketing and link building that ranks you higher on Google.";
+
+export const metadata: Metadata = pageMeta({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ["Digital Marketing Agency", "SEO Services India", "Search Engine Optimisation", "Local SEO", "Technical SEO", "Content Marketing", "Link Building", "On-Page SEO", "Off-Page SEO", "SEO Agency India", "Digital Marketing Services"],
-  alternates: { canonical: "https://arutechconsultancy.com/services/digital-marketing-seo" },
-};
+});
 
 const whySEO = [
   { icon: "🔍", title: "Long-Term Organic Traffic", desc: "Unlike paid ads that stop the moment you pause spending, SEO builds lasting organic visibility that continues to drive traffic, leads, and sales for years." },
@@ -58,6 +65,12 @@ const faqs = [
 export default function DigitalMarketingSEO() {
   return (
     <main className="bg-white">
+      <JsonLd
+        data={[
+          serviceSchema({ path: PATH, name: "Digital Marketing & SEO", serviceType: "Digital Marketing and SEO", description: DESCRIPTION }),
+          breadcrumbSchema([["Home", "/"], ["Services", "/#services"], ["Digital Marketing & SEO", PATH]]),
+        ]}
+      />
       <Navbar />
       <FloatingTab />
 
@@ -71,7 +84,7 @@ export default function DigitalMarketingSEO() {
             Rank Higher. Get More Leads with{" "}
             <span className="text-violet-600">Expert SEO & Digital Marketing</span>
           </h1>
-          <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-8 text-justify">
+          <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-8">
             Grow your organic search presence and attract high-quality leads with comprehensive SEO, content marketing, and digital marketing strategies tailored to your business goals — from technical SEO and local search to content creation and link building.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -92,14 +105,14 @@ export default function DigitalMarketingSEO() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono text-violet-600 uppercase tracking-widest font-semibold">Why SEO?</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Why Invest in SEO & Digital Marketing?</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">Over 93% of online experiences begin with a search engine. Businesses that rank on page one of Google capture the majority of clicks, traffic, and customers. SEO is the compounding investment that keeps generating returns long after the work is done.</p>
+            <p className="text-gray-600 leading-relaxed">Over 93% of online experiences begin with a search engine. Businesses that rank on page one of Google capture the majority of clicks, traffic, and customers. SEO is the compounding investment that keeps generating returns long after the work is done.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {whySEO.map((r) => (
               <div key={r.title} className="p-6 rounded-2xl bg-violet-50 border border-violet-100 hover:shadow-md transition-shadow">
                 <div className="text-3xl mb-4">{r.icon}</div>
                 <h3 className="font-display text-base font-bold text-gray-900 mb-2">{r.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed text-justify">{r.desc}</p>
+                <p className="text-gray-600 text-sm leading-relaxed">{r.desc}</p>
               </div>
             ))}
           </div>
@@ -112,14 +125,14 @@ export default function DigitalMarketingSEO() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono text-violet-600 uppercase tracking-widest font-semibold">What We Do</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Digital Marketing & SEO Services We Offer</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">From foundational technical SEO and on-page optimisation to advanced link building, local SEO, and content marketing — we offer a complete suite of digital marketing services to grow your online visibility.</p>
+            <p className="text-gray-600 leading-relaxed">From foundational technical SEO and on-page optimisation to advanced link building, local SEO, and content marketing — we offer a complete suite of digital marketing services to grow your online visibility.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {ourServices.map((s) => (
               <div key={s.title} className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
                 <div className="text-3xl mb-3">{s.icon}</div>
                 <h3 className="font-display text-base font-bold text-gray-900 mb-2">{s.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed text-justify">{s.desc}</p>
+                <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -132,7 +145,7 @@ export default function DigitalMarketingSEO() {
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-mono text-violet-600 uppercase tracking-widest font-semibold">Tools We Use</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Industry-Leading SEO Tools</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">We use the same professional-grade tools as the world&apos;s top SEO agencies to audit, track, and optimise your search performance with precision and accuracy.</p>
+            <p className="text-gray-600 leading-relaxed">We use the same professional-grade tools as the world&apos;s top SEO agencies to audit, track, and optimise your search performance with precision and accuracy.</p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {techStack.map((tool) => (
@@ -148,7 +161,7 @@ export default function DigitalMarketingSEO() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono text-violet-400 uppercase tracking-widest font-semibold">How We Work</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">Our SEO & Digital Marketing Process</h2>
-            <p className="text-gray-400 leading-relaxed text-justify">Our systematic approach combines deep technical analysis, data-driven keyword strategy, high-quality content creation, and ethical link building to deliver consistent, sustainable organic growth for your business.</p>
+            <p className="text-gray-400 leading-relaxed">Our systematic approach combines deep technical analysis, data-driven keyword strategy, high-quality content creation, and ethical link building to deliver consistent, sustainable organic growth for your business.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {process.map((step) => (
@@ -168,7 +181,7 @@ export default function DigitalMarketingSEO() {
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-mono text-violet-600 uppercase tracking-widest font-semibold">Industries</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Industries We Help Rank Higher</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">We deliver SEO and digital marketing results for businesses across industries — from local service businesses and e-commerce stores to SaaS platforms and healthcare providers.</p>
+            <p className="text-gray-600 leading-relaxed">We deliver SEO and digital marketing results for businesses across industries — from local service businesses and e-commerce stores to SaaS platforms and healthcare providers.</p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {industries.map((ind) => (
@@ -184,7 +197,7 @@ export default function DigitalMarketingSEO() {
           <div className="text-center mb-12">
             <span className="text-xs font-mono text-violet-600 uppercase tracking-widest font-semibold">FAQ</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Frequently Asked Questions</h2>
-            <p className="text-gray-600 text-justify">Find answers to common questions about SEO timelines, our process, content marketing, link building strategies, and expected results for your business.</p>
+            <p className="text-gray-600">Find answers to common questions about SEO timelines, our process, content marketing, link building strategies, and expected results for your business.</p>
           </div>
           <div className="space-y-3">
             {faqs.map((faq) => (
@@ -193,7 +206,7 @@ export default function DigitalMarketingSEO() {
                   {faq.q}
                   <svg className="w-5 h-5 text-violet-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                 </summary>
-                <p className="px-5 pb-5 text-gray-600 text-sm leading-relaxed text-justify">{faq.a}</p>
+                <p className="px-5 pb-5 text-gray-600 text-sm leading-relaxed">{faq.a}</p>
               </details>
             ))}
           </div>

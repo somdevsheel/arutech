@@ -1,47 +1,40 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { pageMeta } from "@/lib/seo";
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Arutech Consultancy Services LLP",
-  description: "Privacy Policy for Arutech Consultancy Services LLP — how we collect, use, and protect your data.",
-};
+export const metadata: Metadata = pageMeta({
+  path: "/privacy-policy",
+  title: "Privacy Policy",
+  description:
+    "Privacy Policy for Arutech Consultancy Services LLP — how we collect, use, and protect your data.",
+});
 
 export default function PrivacyPolicy() {
   const updated = "April 4, 2026";
 
   return (
-    <div className="min-h-screen bg-navy-950">
-      {/* Header */}
-      <div className="border-b border-slate-800/60 bg-navy-900/60 backdrop-blur">
-        <div className="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Back to Home
-          </Link>
-          <span className="text-xs text-slate-600 font-mono">arutechconsultancy.com</span>
-        </div>
-      </div>
+    <div className="min-h-screen bg-white">
+      <Navbar />
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-6 py-16">
+      <div className="max-w-4xl mx-auto px-6 pt-32 pb-16">
         {/* Title */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 mb-5">
-            <span className="text-xs font-mono text-accent-400 tracking-wide">LEGAL</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-100 border border-orange-200 mb-5">
+            <span className="text-xs font-mono text-orange-700 tracking-wide">LEGAL</span>
           </div>
-          <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4 tracking-tight">
+          <h1 className="font-display text-4xl lg:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
             Privacy Policy
           </h1>
-          <p className="text-slate-400 text-sm">Last updated: {updated}</p>
+          <p className="text-gray-600 text-sm">Last updated: {updated}</p>
         </div>
 
-        <div className="prose prose-invert prose-slate max-w-none space-y-10 text-slate-300 leading-relaxed">
+        <div className="prose prose-gray max-w-none space-y-10 text-gray-700 leading-relaxed">
 
           <Section title="1. Who We Are">
             <p>
-              Arutech Consultancy Services LLP (&quot;Arutech&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is a technology consultancy registered in India, operating at <strong className="text-white">arutechconsultancy.com</strong>. We provide AI &amp; ML solutions, cloud deployment, web application development, and mobile app development services.
+              Arutech Consultancy Services LLP (&quot;Arutech&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is a technology consultancy registered in India, operating at <strong className="text-gray-900">arutechconsultancy.com</strong>. We provide AI &amp; ML solutions, cloud deployment, web application development, and mobile app development services.
             </p>
             <p>
               This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or engage our services. Please read it carefully.
@@ -81,16 +74,16 @@ export default function PrivacyPolicy() {
               <li>Comply with legal obligations</li>
             </ul>
             <p>
-              We do <strong className="text-white">not</strong> sell, rent, or trade your personal information to third parties for marketing purposes.
+              We do <strong className="text-gray-900">not</strong> sell, rent, or trade your personal information to third parties for marketing purposes.
             </p>
           </Section>
 
           <Section title="4. Data Storage">
             <p>
-              Contact form submissions are stored securely in <strong className="text-white">MongoDB Atlas</strong>, a cloud database service provided by MongoDB, Inc., with servers located in the United States. MongoDB Atlas is SOC 2 Type II certified and provides encryption at rest and in transit.
+              Contact form submissions are stored securely in <strong className="text-gray-900">MongoDB Atlas</strong>, a cloud database service provided by MongoDB, Inc., with servers located in the United States. MongoDB Atlas is SOC 2 Type II certified and provides encryption at rest and in transit.
             </p>
             <p>
-              We retain contact form data for a maximum of <strong className="text-white">2 years</strong>, after which it is permanently deleted unless required by law to retain it longer.
+              We retain contact form data for a maximum of <strong className="text-gray-900">2 years</strong>, after which it is permanently deleted unless required by law to retain it longer.
             </p>
           </Section>
 
@@ -99,17 +92,17 @@ export default function PrivacyPolicy() {
               When you submit our contact form, you will receive an automated acknowledgement email. Our team may follow up by email regarding your enquiry. We use SMTP-based email delivery via Gmail for transactional emails.
             </p>
             <p>
-              We do not send unsolicited marketing emails. You can request to be removed from our contact records at any time by emailing <strong className="text-white">hello@arutechconsultancy.com</strong>.
+              We do not send unsolicited marketing emails. You can request to be removed from our contact records at any time by emailing <strong className="text-gray-900">hello@arutechconsultancy.com</strong>.
             </p>
           </Section>
 
           <Section title="6. Third-Party Services">
             <p>Our website and operations may involve the following third-party services:</p>
             <ul>
-              <li><strong className="text-white">Vercel</strong> — website hosting and deployment</li>
-              <li><strong className="text-white">MongoDB Atlas</strong> — database storage for contact submissions</li>
-              <li><strong className="text-white">Google (Gmail / SMTP)</strong> — transactional email delivery</li>
-              <li><strong className="text-white">Vanta.js / Three.js (CDN)</strong> — website visual effects, loaded from cdnjs and jsdelivr</li>
+              <li><strong className="text-gray-900">Vercel</strong> — website hosting and deployment</li>
+              <li><strong className="text-gray-900">MongoDB Atlas</strong> — database storage for contact submissions</li>
+              <li><strong className="text-gray-900">Google (Gmail / SMTP)</strong> — transactional email delivery</li>
+              <li><strong className="text-gray-900">Vanta.js / Three.js (CDN)</strong> — website visual effects, loaded from cdnjs and jsdelivr</li>
             </ul>
             <p>
               Each of these services has its own privacy policy. We encourage you to review them independently.
@@ -119,14 +112,14 @@ export default function PrivacyPolicy() {
           <Section title="7. Your Rights">
             <p>Under applicable data protection laws, you have the right to:</p>
             <ul>
-              <li><strong className="text-white">Access</strong> — request a copy of the personal data we hold about you</li>
-              <li><strong className="text-white">Rectification</strong> — request correction of inaccurate data</li>
-              <li><strong className="text-white">Erasure</strong> — request deletion of your personal data</li>
-              <li><strong className="text-white">Restriction</strong> — request we limit how we use your data</li>
-              <li><strong className="text-white">Objection</strong> — object to our processing of your data</li>
+              <li><strong className="text-gray-900">Access</strong> — request a copy of the personal data we hold about you</li>
+              <li><strong className="text-gray-900">Rectification</strong> — request correction of inaccurate data</li>
+              <li><strong className="text-gray-900">Erasure</strong> — request deletion of your personal data</li>
+              <li><strong className="text-gray-900">Restriction</strong> — request we limit how we use your data</li>
+              <li><strong className="text-gray-900">Objection</strong> — object to our processing of your data</li>
             </ul>
             <p>
-              To exercise any of these rights, please contact us at <strong className="text-white">hello@arutechconsultancy.com</strong>. We will respond within 30 days.
+              To exercise any of these rights, please contact us at <strong className="text-gray-900">hello@arutechconsultancy.com</strong>. We will respond within 30 days.
             </p>
           </Section>
 
@@ -153,15 +146,16 @@ export default function PrivacyPolicy() {
 
           <Section title="11. Contact Us">
             <p>If you have any questions about this Privacy Policy, please contact us:</p>
-            <div className="mt-4 p-5 rounded-xl bg-navy-800/40 border border-slate-700/40">
-              <p className="font-semibold text-white mb-1">Arutech Consultancy Services LLP</p>
-              <p>Email: <a href="mailto:hello@arutechconsultancy.com" className="text-accent-400 hover:text-accent-300">hello@arutechconsultancy.com</a></p>
-              <p>Website: <a href="https://arutechconsultancy.com" className="text-accent-400 hover:text-accent-300">arutechconsultancy.com</a></p>
+            <div className="mt-4 p-5 rounded-xl bg-gray-50 border border-gray-200">
+              <p className="font-semibold text-gray-900 mb-1">Arutech Consultancy Services LLP</p>
+              <p>Email: <a href="mailto:hello@arutechconsultancy.com" className="text-orange-600 hover:text-orange-700">hello@arutechconsultancy.com</a></p>
+              <p>Website: <a href="https://arutechconsultancy.com" className="text-orange-600 hover:text-orange-700">arutechconsultancy.com</a></p>
             </div>
           </Section>
 
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
@@ -169,10 +163,10 @@ export default function PrivacyPolicy() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-4">
-      <h2 className="font-display text-xl font-semibold text-white border-b border-slate-800/60 pb-2">
+      <h2 className="font-display text-xl font-semibold text-gray-900 border-b border-gray-200 pb-2">
         {title}
       </h2>
-      <div className="space-y-3 text-slate-400 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_li]:text-slate-400">
+      <div className="space-y-3 text-gray-600 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_li]:text-gray-600">
         {children}
       </div>
     </div>
@@ -180,5 +174,5 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function SubHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="font-semibold text-slate-300 text-sm mt-4">{children}</h3>;
+  return <h3 className="font-semibold text-gray-700 text-sm mt-4">{children}</h3>;
 }

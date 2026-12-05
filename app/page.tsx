@@ -14,15 +14,19 @@ import Portfolio from "@/components/sections/portfolio";
 import Vision from "@/components/sections/vision";
 import Contact from "@/components/sections/contact";
 import Footer from "@/components/footer";
+import Faq from "@/components/sections/faq";
+import { pageMeta } from "@/lib/seo";
 import ChatWidget from "@/components/ChatWidget";
 
 export const metadata: Metadata = {
-  title: "AI Development, App Development & Digital Marketing Agency",
-  description:
-    "Grow your business with AI development, mobile apps, website design, automation, Google Ads, SEO, and digital marketing services tailored for measurable results.",
-  alternates: {
-    canonical: "https://arutechconsultancy.com",
-  },
+  ...pageMeta({
+    path: "/",
+    title: "Arutech Consultancy | AI, App & Digital Marketing Agency",
+    description:
+      "Grow your business with AI development, mobile apps, websites, automation, Google Ads, SEO and digital marketing from Arutech, India.",
+  }),
+  // Homepage title already carries the brand, so skip the " | Arutech" template.
+  title: { absolute: "Arutech Consultancy | AI, App & Digital Marketing Agency" },
 };
 
 export default function Home() {
@@ -41,6 +45,7 @@ export default function Home() {
       <Products />
       <Portfolio />
       <Vision />
+      <Faq />
       <Contact />
       <Footer />
       <ChatWidget />

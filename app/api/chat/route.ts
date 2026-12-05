@@ -26,11 +26,52 @@ interface Message {
   content: string;
 }
 
+// Best-effort abuse protection (in-memory, per server instance): each visitor IP may send
+// CHAT_LIMIT messages per CHAT_WINDOW_MS, so nobody can loop the endpoint and drain the Gemini quota.
+const CHAT_LIMIT = 20;
+const CHAT_WINDOW_MS = 10 * 60 * 1000;
+const MAX_MESSAGE_CHARS = 1000;
+const MAX_MESSAGES = 10;
+const chatHits = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  if (chatHits.size > 5000) {
+    chatHits.forEach((v, k) => { if (v.resetAt < now) chatHits.delete(k); });
+  }
+  const entry = chatHits.get(ip);
+  if (!entry || entry.resetAt < now) {
+    chatHits.set(ip, { count: 1, resetAt: now + CHAT_WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > CHAT_LIMIT;
+}
+
 export async function POST(req: Request) {
   try {
-    const { messages } = await req.json() as { messages: Message[] };
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        { content: "You've sent a lot of messages in a short time. Please wait a few minutes, or reach us directly at hello@arutechconsultancy.com." },
+        { status: 429 }
+      );
+    }
 
-    if (!messages || !Array.isArray(messages)) {
+    const body = (await req.json().catch(() => null)) as { messages?: unknown } | null;
+    const raw = body?.messages;
+    if (!Array.isArray(raw) || raw.length === 0) {
+      return NextResponse.json({ error: "Invalid messages" }, { status: 400 });
+    }
+    // Keep only well-formed recent messages, each trimmed to a sane length.
+    const messages: Message[] = raw
+      .slice(-MAX_MESSAGES)
+      .filter((m): m is Message =>
+        !!m && typeof m === "object" &&
+        ((m as Message).role === "user" || (m as Message).role === "assistant") &&
+        typeof (m as Message).content === "string" && (m as Message).content.trim() !== "")
+      .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_CHARS) }));
+    if (messages.length === 0 || messages[messages.length - 1].role !== "user") {
       return NextResponse.json({ error: "Invalid messages" }, { status: 400 });
     }
 
@@ -49,7 +90,7 @@ export async function POST(req: Request) {
     });
 
     // Convert messages to Gemini history format (all except last user message)
-    const recent = messages.slice(-10);
+    const recent = messages;
     const history = recent.slice(0, -1).map((m) => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: [{ text: m.content }],

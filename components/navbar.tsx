@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "./theme-toggle";
-import { products, statusLabel, statusClasses } from "@/lib/products";
+import { products, statusLabel, statusClasses, productLinks } from "@/lib/products";
 
 const navLinks: { href: string; section: string | null; label: string; dropdown?: boolean }[] = [
   { href: "/",          section: "services",  label: "Services" },
@@ -64,10 +64,10 @@ export default function Navbar() {
         {/* Logo */}
         <a href="/" className="flex items-center flex-shrink-0">
           <Image
-            src="/images/logo.png"
+            src="/images/logo-trimmed.png"
             alt="Arutech Consultancy"
-            width={150}
-            height={50}
+            width={342}
+            height={294}
             className="h-11 w-auto object-contain"
             priority
           />
@@ -96,7 +96,7 @@ export default function Navbar() {
                   <div className="rounded-2xl bg-white border border-gray-200 shadow-xl p-2">
                     {products.map((p) => (
                       <div key={p.slug} className="rounded-xl hover:bg-orange-50 transition-colors">
-                        <a href={`/products/${p.slug}`} className="block px-3 pt-3 pb-1">
+                        <a href={`/products/${p.slug}`} data-track-product={p.slug} data-track-link="product_page" data-track-location="navbar" className="block px-3 pt-3 pb-1">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-sm font-semibold text-gray-900">{p.name}</span>
                             <span className={cn("px-2 py-0.5 text-[10px] font-semibold border rounded-full", statusClasses[p.status])}>
@@ -105,13 +105,18 @@ export default function Navbar() {
                           </div>
                           <p className="text-xs text-gray-500 mt-0.5 leading-snug">{p.tagline}</p>
                         </a>
-                        <div className="px-3 pb-3 pt-1">
+                        <div className="px-3 pb-3 pt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                          {productLinks(p).map((l) => (
+                            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" data-track-product={p.slug} data-track-link={l.type} data-track-location="navbar" className="text-[11px] font-medium text-gray-700 hover:text-orange-500 hover:underline">
+                              {l.label} ↗
+                            </a>
+                          ))}
                           {p.privacyPolicy ? (
-                            <a href={`/products/${p.slug}/privacy-policy`} className="text-[11px] font-medium text-orange-500 hover:underline">
+                            <a href={`/products/${p.slug}/privacy-policy`} data-track-product={p.slug} data-track-link="privacy_policy" data-track-location="navbar" className="text-[11px] font-medium text-orange-500 hover:underline">
                               Privacy Policy
                             </a>
                           ) : (
-                            <span className="text-[11px] text-gray-400">Privacy policy at launch</span>
+                            <span className="text-[11px] text-gray-400">{p.privacyNote ? "Runs in your browser · no data collected" : "Privacy policy at launch"}</span>
                           )}
                         </div>
                       </div>
@@ -143,6 +148,9 @@ export default function Navbar() {
             href="https://freenoo.com"
             target="_blank"
             rel="noopener noreferrer"
+            data-track-product="freenoo"
+            data-track-link="website"
+            data-track-location="navbar_cta"
             className="text-sm font-medium text-orange-500 hover:text-orange-600 transition-colors"
           >
             Try Freenoo →
@@ -198,15 +206,22 @@ export default function Navbar() {
                   <ul className="ml-4 mt-1 mb-2 pl-3 border-l border-gray-200 flex flex-col gap-0.5">
                     {products.map((p) => (
                       <li key={p.slug} className="py-1">
-                        <a href={`/products/${p.slug}`} onClick={() => setMenuOpen(false)} className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-700 hover:text-orange-500 font-medium">
+                        <a href={`/products/${p.slug}`} onClick={() => setMenuOpen(false)} data-track-product={p.slug} data-track-link="product_page" data-track-location="navbar_mobile" className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-700 hover:text-orange-500 font-medium">
                           {p.name}
                           <span className={cn("px-1.5 py-0.5 text-[9px] font-semibold border rounded-full", statusClasses[p.status])}>{statusLabel[p.status]}</span>
                         </a>
-                        {p.privacyPolicy && (
-                          <a href={`/products/${p.slug}/privacy-policy`} onClick={() => setMenuOpen(false)} className="block px-3 text-xs text-orange-500 hover:underline">
-                            Privacy Policy
-                          </a>
-                        )}
+                        <div className="px-3 flex flex-wrap gap-x-3 gap-y-1">
+                          {productLinks(p).map((l) => (
+                            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" data-track-product={p.slug} data-track-link={l.type} data-track-location="navbar_mobile" className="text-xs text-gray-600 hover:text-orange-500 hover:underline">
+                              {l.label} ↗
+                            </a>
+                          ))}
+                          {p.privacyPolicy && (
+                            <a href={`/products/${p.slug}/privacy-policy`} onClick={() => setMenuOpen(false)} data-track-product={p.slug} data-track-link="privacy_policy" data-track-location="navbar_mobile" className="text-xs text-orange-500 hover:underline">
+                              Privacy Policy
+                            </a>
+                          )}
+                        </div>
                       </li>
                     ))}
                     <li>

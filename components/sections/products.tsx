@@ -32,7 +32,7 @@ export default function Products() {
         {/* Header */}
         <div className="max-w-2xl mb-10">
           <div className="animate-on-scroll inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 border border-orange-200 mb-5">
-            <span className="text-xs font-mono text-orange-600 tracking-widest font-semibold uppercase">Our Products</span>
+            <span className="text-xs font-mono text-orange-700 tracking-widest font-semibold uppercase">Our Products</span>
           </div>
           <h2 className="animate-on-scroll delay-100 font-display text-4xl lg:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
             Tools We&apos;ve{" "}
@@ -41,6 +41,81 @@ export default function Products() {
           <p className="animate-on-scroll delay-200 text-gray-600 text-lg leading-relaxed">
             Beyond client work, we build and launch our own products — from free utilities to full-scale social platforms.
           </p>
+        </div>
+
+        {/* GPS Camera — LIVE */}
+        <div className="animate-on-scroll delay-100 card-hover group relative rounded-2xl overflow-hidden border border-teal-200 bg-gradient-to-br from-teal-50 to-white mb-6 shadow-sm hover:shadow-md transition-all">
+          <div className="relative z-10 grid lg:grid-cols-2 gap-0">
+            <div className="p-8 lg:p-10 flex flex-col justify-center">
+              <div className="flex items-center gap-3 mb-5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://play-lh.googleusercontent.com/mkcy37HWMfstLqs9R5yfi0fpD4DNbJ5QNWLsa3ntFPCpkb5tiUg6LVDKkpCJDeqY-a12JV2O17tQAdISEYkFCQ=w240-h480-rw"
+                  alt="GPS Camera app icon"
+                  className="w-12 h-12 rounded-xl border border-teal-200"
+                />
+                <span className="px-2.5 py-1 text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-full">
+                  ● LIVE
+                </span>
+              </div>
+              <h3 className="font-display text-3xl font-bold text-gray-900 mb-2">GPS Camera</h3>
+              <p className="text-gray-600 text-sm leading-relaxed mb-5 max-w-sm">
+                Stamp every photo with GPS coordinates, address, date and time. Built for site surveys, inspections, deliveries and field work — no account, no ads, photos stay on your phone.
+              </p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {["Location Stamp", "Verified Capture", "Works Offline", "No Ads", "No Account"].map((tag) => (
+                  <span key={tag} className="px-2.5 py-1 text-xs text-gray-500 bg-gray-100 rounded-lg">{tag}</span>
+                ))}
+              </div>
+              <div className="flex items-center gap-3 flex-wrap">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.gpslocationcamera"
+                  data-track-product="gps-camera"
+                  data-track-link="google_play"
+                  data-track-location="homepage"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:-translate-y-0.5 transition-transform inline-flex"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                    alt="Get it on Google Play"
+                    className="h-16 -my-2.5 w-auto"
+                  />
+                </a>
+                <a
+                  href="/products/gps-camera"
+                  data-track-product="gps-camera"
+                  data-track-link="product_page"
+                  data-track-location="homepage"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 hover:text-teal-700 hover:underline transition-all"
+                >
+                  Know more
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div className="p-6 lg:p-10 flex items-center">
+              <div className="w-full grid grid-cols-2 gap-3">
+                {[
+                  { t: "Coordinates", d: "Decimal or DMS latitude/longitude" },
+                  { t: "Street Address", d: "Optional reverse-geocoded address" },
+                  { t: "Date & Time", d: "In your preferred format" },
+                  { t: "Altitude & Compass", d: "Plus accuracy and speed" },
+                  { t: "Verified Capture", d: "SHA-256 fingerprint per photo" },
+                  { t: "Private by Design", d: "No account, ads or analytics" },
+                ].map((f) => (
+                  <div key={f.t} className="rounded-xl bg-white border border-gray-100 p-4">
+                    <p className="text-sm font-semibold text-gray-900">{f.t}</p>
+                    <p className="text-xs text-gray-500 mt-0.5">{f.d}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Freenoo — LIVE */}
@@ -69,6 +144,9 @@ export default function Products() {
               <div className="flex items-center gap-3 flex-wrap">
                 <a
                   href="https://freenoo.com"
+                  data-track-product="freenoo"
+                  data-track-link="website"
+                  data-track-location="homepage"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold rounded-xl transition-all shadow-md shadow-orange-200 hover:shadow-orange-300 hover:-translate-y-0.5 w-fit"
@@ -78,20 +156,12 @@ export default function Products() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
                 </a>
-                <a
-                  href="https://indusapp.store/w4qowwp6"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:-translate-y-0.5 transition-transform inline-flex"
-                >
-                  <img
-                    src="https://docstore.indusappstore.com/public/external/developerdashboard-static/badge-black-background-english.png"
-                    alt="Get it on Indus Appstore"
-                    className="h-11 w-auto"
-                  />
-                </a>
+                {/* Indus Appstore badge hidden: listing https://indusapp.store/w4qowwp6 returns 410 Gone (checked 2026-12-05). */}
                 <a
                   href="https://play.google.com/store/apps/details?id=com.freenoo.app&pcampaignid=web_share"
+                  data-track-product="freenoo"
+                  data-track-link="google_play"
+                  data-track-location="homepage"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:-translate-y-0.5 transition-transform inline-flex"
@@ -99,11 +169,14 @@ export default function Products() {
                   <img
                     src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
                     alt="Get it on Google Play"
-                    className="h-11 w-auto"
+                    className="h-16 -my-2.5 w-auto"
                   />
                 </a>
                 <a
                   href="/products/freenoo"
+                  data-track-product="freenoo"
+                  data-track-link="product_page"
+                  data-track-location="homepage"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-500 hover:text-orange-600 hover:underline transition-all"
                 >
                   Know more
@@ -121,19 +194,74 @@ export default function Products() {
           </div>
         </div>
 
-        {/* Know more — scroll to portfolio section on same page */}
-        <div className="animate-on-scroll delay-100 flex items-center justify-between mb-6 px-1">
-          <p className="text-gray-500 text-sm">Explore the client projects we&apos;ve delivered.</p>
-          <a
-            href="/"
-            onClick={(e) => { e.preventDefault(); document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" }); }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold rounded-xl transition-all hover:-translate-y-0.5 shadow-sm flex-shrink-0"
-          >
-            Know more
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
+        {/* Prajna AI — OPEN SOURCE */}
+        <div className="animate-on-scroll delay-100 card-hover group relative rounded-2xl overflow-hidden border border-indigo-200 bg-gradient-to-br from-indigo-50 to-white mb-6 shadow-sm hover:shadow-md transition-all">
+          <div className="relative z-10 grid lg:grid-cols-2 gap-0">
+            <div className="p-8 lg:p-10 flex flex-col justify-center">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-12 h-12 rounded-xl bg-indigo-100 border border-indigo-200 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                  </svg>
+                </div>
+                <span className="px-2.5 py-1 text-xs font-semibold bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-full">
+                  ● OPEN SOURCE
+                </span>
+              </div>
+              <h3 className="font-display text-3xl font-bold text-gray-900 mb-2">Prajna AI</h3>
+              <p className="text-gray-600 text-sm leading-relaxed mb-5 max-w-md">
+                Our own 124M-parameter language model, trained from scratch in PyTorch and fine-tuned into an English + Hinglish chat assistant — on free Kaggle GPUs, for $0. Try it right in your browser.
+              </p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {["PyTorch", "LLaMA Architecture", "Trained From Scratch", "Hinglish", "Open Source"].map((tag) => (
+                  <span key={tag} className="px-2.5 py-1 text-xs text-gray-500 bg-gray-100 rounded-lg">{tag}</span>
+                ))}
+              </div>
+              <div className="flex items-center gap-3 flex-wrap">
+                <a
+                  href="https://huggingface.co/spaces/somdevsheel/prajna-ai-124m-chat-demo"
+                  data-track-product="prajna-ai"
+                  data-track-link="demo"
+                  data-track-location="homepage"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition-all shadow-md hover:-translate-y-0.5 w-fit"
+                >
+                  Try the Demo
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+                <a
+                  href="/products/prajna-ai"
+                  data-track-product="prajna-ai"
+                  data-track-link="product_page"
+                  data-track-location="homepage"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 hover:underline transition-all"
+                >
+                  Know more
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div className="p-6 lg:p-10 flex items-center">
+              <div className="w-full grid grid-cols-2 gap-3">
+                {[
+                  { v: "124M", l: "Parameters" },
+                  { v: "1.92B", l: "Training tokens" },
+                  { v: "4K", l: "Context length" },
+                  { v: "$0", l: "Compute cost" },
+                ].map((st) => (
+                  <div key={st.l} className="rounded-xl bg-white border border-indigo-100 p-5 text-center">
+                    <p className="font-display text-3xl font-bold text-indigo-600">{st.v}</p>
+                    <p className="text-xs text-gray-500 mt-1">{st.l}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Instachat + coming soon row */}
@@ -141,7 +269,7 @@ export default function Products() {
           {/* Instachat */}
           <div className="animate-on-scroll delay-200 lg:col-span-3 card-hover group relative rounded-2xl overflow-hidden border border-pink-200 bg-gradient-to-br from-pink-50 via-purple-50/30 to-white shadow-sm hover:shadow-md transition-all">
             <div className="relative z-10 p-7">
-              <div className="flex items-start justify-between mb-5">
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-pink-100 border border-pink-200 flex items-center justify-center">
                     <svg className="w-6 h-6 text-pink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -153,7 +281,7 @@ export default function Products() {
                     <p className="text-pink-400 text-[10px] font-mono tracking-wide">by Arutech</p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 text-xs font-semibold bg-pink-100 text-pink-600 border border-pink-200 rounded-full flex-shrink-0">
+                <span className="px-2.5 py-1 text-xs font-semibold bg-pink-100 text-pink-600 border border-pink-200 rounded-full flex-shrink-0 whitespace-nowrap">
                   ● IN DEVELOPMENT
                 </span>
               </div>
@@ -180,6 +308,9 @@ export default function Products() {
               </div>
               <a
                 href="/products/instachat"
+                data-track-product="instachat"
+                data-track-link="product_page"
+                data-track-location="homepage"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-pink-500 hover:text-pink-600 hover:underline transition-all"
               >
                 Know more
@@ -212,6 +343,9 @@ export default function Products() {
               </div>
               <a
                 href="/products/moneto"
+                data-track-product="moneto"
+                data-track-link="product_page"
+                data-track-location="homepage"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-500 hover:text-violet-600 hover:underline transition-all"
               >
                 Know more
@@ -236,6 +370,9 @@ export default function Products() {
               </p>
               <a
                 href="/products"
+                data-track-product="all"
+                data-track-link="products_list"
+                data-track-location="homepage"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-500 hover:text-orange-600 hover:underline transition-all"
               >
                 Know more

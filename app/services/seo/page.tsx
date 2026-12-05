@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/navbar";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, serviceSchema, breadcrumbSchema } from "@/lib/seo";
 import Footer from "@/components/footer";
 import FloatingTab from "@/components/FloatingTab";
 import Contact from "@/components/sections/contact";
 
-export const metadata: Metadata = {
-  title: "SEO Agency India | Technical SEO, Local SEO & Link Building",
-  description: "Rank higher on Google with expert SEO services by Arutech. Technical SEO, on-page optimisation, local SEO, link building, and content strategies that drive sustainable organic traffic and qualified leads.",
+const PATH = "/services/seo";
+const TITLE = "SEO Agency India – Technical & Local SEO";
+const DESCRIPTION =
+  "Rank higher on Google with Arutech's SEO services: technical SEO, on-page optimisation, local SEO, link building and content strategy.";
+
+export const metadata: Metadata = pageMeta({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ["SEO Agency India", "SEO Services India", "Technical SEO", "Local SEO", "On-Page SEO", "Off-Page SEO", "Link Building", "Search Engine Optimisation", "SEO Company India", "Google Ranking Services"],
-  alternates: { canonical: "https://arutechconsultancy.com/services/seo" },
-};
+});
 
 const whySEO = [
   { icon: "🔍", title: "Long-Term Organic Traffic", desc: "Unlike paid ads that stop the moment you pause spending, SEO builds lasting organic visibility that continues to drive traffic, leads, and sales for years." },
@@ -58,6 +65,12 @@ const faqs = [
 export default function SEO() {
   return (
     <main className="bg-white">
+      <JsonLd
+        data={[
+          serviceSchema({ path: PATH, name: "SEO", serviceType: "Search Engine Optimization", description: DESCRIPTION }),
+          breadcrumbSchema([["Home", "/"], ["Services", "/#services"], ["SEO", PATH]]),
+        ]}
+      />
       <Navbar />
       <FloatingTab />
 
@@ -71,7 +84,7 @@ export default function SEO() {
             Rank Higher on Google with{" "}
             <span className="text-indigo-600">Expert SEO Services</span>
           </h1>
-          <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-8 text-justify">
+          <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-8">
             Drive sustainable organic traffic and qualified leads with comprehensive SEO services — technical SEO, on-page optimisation, local SEO, link building, and content strategies that rank your business higher and keep it there.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -92,14 +105,14 @@ export default function SEO() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono text-indigo-600 uppercase tracking-widest font-semibold">Why SEO?</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Why Invest in SEO?</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">Over 93% of online experiences begin with a search engine. Businesses that rank on page one of Google capture the majority of clicks, traffic, and customers — making SEO the compounding investment that keeps generating returns.</p>
+            <p className="text-gray-600 leading-relaxed">Over 93% of online experiences begin with a search engine. Businesses that rank on page one of Google capture the majority of clicks, traffic, and customers — making SEO the compounding investment that keeps generating returns.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {whySEO.map((r) => (
               <div key={r.title} className="p-6 rounded-2xl bg-indigo-50 border border-indigo-100 hover:shadow-md transition-shadow">
                 <div className="text-3xl mb-4">{r.icon}</div>
                 <h3 className="font-display text-base font-bold text-gray-900 mb-2">{r.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed text-justify">{r.desc}</p>
+                <p className="text-gray-600 text-sm leading-relaxed">{r.desc}</p>
               </div>
             ))}
           </div>
@@ -112,14 +125,14 @@ export default function SEO() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono text-indigo-600 uppercase tracking-widest font-semibold">What We Do</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">SEO Services We Offer</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">From foundational technical SEO and on-page optimisation to advanced link building, local SEO, and content writing — we offer a complete SEO service to grow your organic visibility.</p>
+            <p className="text-gray-600 leading-relaxed">From foundational technical SEO and on-page optimisation to advanced link building, local SEO, and content writing — we offer a complete SEO service to grow your organic visibility.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {ourServices.map((s) => (
               <div key={s.title} className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
                 <div className="text-3xl mb-3">{s.icon}</div>
                 <h3 className="font-display text-base font-bold text-gray-900 mb-2">{s.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed text-justify">{s.desc}</p>
+                <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -132,7 +145,7 @@ export default function SEO() {
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-mono text-indigo-600 uppercase tracking-widest font-semibold">Tools We Use</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Industry-Leading SEO Tools</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">We use the same professional-grade tools as the world&apos;s top SEO agencies to audit, track, and optimise your search performance with precision and accuracy.</p>
+            <p className="text-gray-600 leading-relaxed">We use the same professional-grade tools as the world&apos;s top SEO agencies to audit, track, and optimise your search performance with precision and accuracy.</p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {tools.map((tool) => (
@@ -148,14 +161,14 @@ export default function SEO() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono text-indigo-400 uppercase tracking-widest font-semibold">How We Work</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">Our SEO Process</h2>
-            <p className="text-gray-400 leading-relaxed text-justify">Our systematic approach combines deep technical analysis, data-driven keyword strategy, high-quality content, and ethical link building to deliver consistent, sustainable organic growth.</p>
+            <p className="text-gray-400 leading-relaxed">Our systematic approach combines deep technical analysis, data-driven keyword strategy, high-quality content, and ethical link building to deliver consistent, sustainable organic growth.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {process.map((step) => (
               <div key={step.num} className="p-6 rounded-2xl bg-white/5 border border-white/10">
                 <span className="font-mono text-2xl font-bold text-indigo-400">{step.num}</span>
                 <h3 className="font-display text-base font-bold text-white mt-2 mb-2">{step.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed text-justify">{step.desc}</p>
+                <p className="text-gray-400 text-sm leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -168,7 +181,7 @@ export default function SEO() {
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-mono text-indigo-600 uppercase tracking-widest font-semibold">Industries</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Industries We Help Rank Higher</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">We deliver SEO results across industries — from local service businesses and e-commerce stores to SaaS platforms, healthcare providers, and professional services.</p>
+            <p className="text-gray-600 leading-relaxed">We deliver SEO results across industries — from local service businesses and e-commerce stores to SaaS platforms, healthcare providers, and professional services.</p>
           </div>
           <div className="flex flex-wrap gap-3 justify-center">
             {industries.map((ind) => (
@@ -184,7 +197,7 @@ export default function SEO() {
           <div className="text-center mb-12">
             <span className="text-xs font-mono text-indigo-600 uppercase tracking-widest font-semibold">FAQ</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Frequently Asked Questions</h2>
-            <p className="text-gray-600 text-justify">Answers to common questions about SEO timelines, our process, content writing, link building strategies, and expected results for your business.</p>
+            <p className="text-gray-600">Answers to common questions about SEO timelines, our process, content writing, link building strategies, and expected results for your business.</p>
           </div>
           <div className="space-y-3">
             {faqs.map((faq) => (
@@ -193,7 +206,7 @@ export default function SEO() {
                   {faq.q}
                   <svg className="w-5 h-5 text-indigo-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                 </summary>
-                <p className="px-5 pb-5 text-gray-600 text-sm leading-relaxed text-justify">{faq.a}</p>
+                <p className="px-5 pb-5 text-gray-600 text-sm leading-relaxed">{faq.a}</p>
               </details>
             ))}
           </div>

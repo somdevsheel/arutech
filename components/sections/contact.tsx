@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/analytics";
 import { useState } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -237,6 +238,7 @@ export default function Contact() {
         setErrorMsg(data.error ?? "Something went wrong. Please try again.");
         setStatus("error");
       } else {
+        trackLead("contact_form");
         setStatus("success");
         setForm({ name: "", email: "", phone: "", message: "" });
         setCountryCode("+91");
@@ -259,13 +261,13 @@ export default function Contact() {
           {/* Left: Info */}
           <div>
             <div className="animate-on-scroll inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 border border-orange-200 mb-6">
-              <span className="text-xs font-mono text-orange-600 tracking-widest font-semibold uppercase">Get in Touch</span>
+              <span className="text-xs font-mono text-orange-700 tracking-widest font-semibold uppercase">Get in Touch</span>
             </div>
             <h2 className="animate-on-scroll delay-100 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
               Lets Build{" "}
               <span className="gradient-text">Together!</span>
             </h2>
-            <p className="animate-on-scroll delay-200 text-gray-600 text-base sm:text-lg leading-relaxed mb-8 text-justify">
+            <p className="animate-on-scroll delay-200 text-gray-600 text-base sm:text-lg leading-relaxed mb-8">
               Every great product starts with a conversation. Whether you&apos;re launching a startup, scaling an established business, or embracing AI-driven transformation, we&apos;re here to build solutions that create lasting impact, let&apos;s turn your vision into reality.
             </p>
 
@@ -396,11 +398,12 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-1.5">
-                      Mobile Number <span className="text-gray-400 font-normal">(optional)</span>
+                    <label htmlFor="contact-phone" className="block text-xs font-semibold text-gray-600 mb-1.5">
+                      Mobile Number <span className="text-gray-500 font-normal">(optional)</span>
                     </label>
                     <div className="flex gap-2">
                       <select
+                        aria-label="Country code"
                         value={countryCode}
                         onChange={(e) => setCountryCode(e.target.value)}
                         className="px-3 py-3 bg-white border border-gray-200 rounded-xl text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-orange-300 focus:border-orange-400 transition-all cursor-pointer flex-shrink-0"
@@ -412,6 +415,7 @@ export default function Contact() {
                         ))}
                       </select>
                       <input
+                        id="contact-phone"
                         type="tel"
                         name="phone"
                         value={form.phone}
@@ -463,7 +467,7 @@ export default function Contact() {
                     ) : (
                       <>
                         Send Message
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-4 h-4 rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                         </svg>
                       </>

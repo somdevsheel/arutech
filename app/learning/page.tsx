@@ -60,7 +60,7 @@ export default async function LearningPage() {
         <div className="max-w-4xl mx-auto text-center relative">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-50 border border-orange-200 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-            <span className="text-xs font-mono text-orange-600 tracking-widest font-semibold uppercase">Arutech Learning Hub</span>
+            <span className="text-xs font-mono text-orange-700 tracking-widest font-semibold uppercase">Arutech Learning Hub</span>
           </div>
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-5 tracking-tight">

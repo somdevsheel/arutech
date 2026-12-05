@@ -169,7 +169,7 @@ export default function Portfolio() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div className="max-w-xl">
             <div className="animate-on-scroll inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 border border-orange-200 mb-5">
-              <span className="text-xs font-mono text-orange-600 tracking-widest font-semibold uppercase">Selected Work</span>
+              <span className="text-xs font-mono text-orange-700 tracking-widest font-semibold uppercase">Selected Work</span>
             </div>
             <h2 className="animate-on-scroll delay-100 font-display text-4xl lg:text-5xl font-bold text-gray-900 mb-3 tracking-tight">
               Projects We&apos;re{" "}

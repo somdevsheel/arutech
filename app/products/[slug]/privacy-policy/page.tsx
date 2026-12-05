@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { products, getProduct } from "@/lib/products";
-
-const BASE_URL = "https://arutechconsultancy.com";
+import { pageMeta } from "@/lib/seo";
 
 // Only apps that have a published policy get a page; others 404.
 export function generateStaticParams() {
@@ -17,11 +16,11 @@ export const dynamicParams = false;
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getProduct(params.slug);
   if (!p?.privacyPolicy) return {};
-  return {
-    title: `${p.name} Privacy Policy | Arutech Consultancy Services LLP`,
-    description: `Privacy Policy for the ${p.name} app by Arutech Consultancy Services LLP — what data is handled and how your files are protected.`,
-    alternates: { canonical: `${BASE_URL}/products/${p.slug}/privacy-policy` },
-  };
+  return pageMeta({
+    path: `/products/${p.slug}/privacy-policy`,
+    title: `${p.name} Privacy Policy`,
+    description: `Privacy Policy for the ${p.name} app by Arutech Consultancy Services LLP: what data is handled, what is not collected, and how it is protected.`,
+  });
 }
 
 export default function ProductPrivacyPolicy({ params }: { params: { slug: string } }) {
@@ -43,7 +42,7 @@ export default function ProductPrivacyPolicy({ params }: { params: { slug: strin
 
         <div className="mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-100 border border-orange-200 mb-5">
-            <span className="text-xs font-mono text-orange-600 tracking-widest font-semibold uppercase">Legal · {p.name}</span>
+            <span className="text-xs font-mono text-orange-700 tracking-widest font-semibold uppercase">Legal · {p.name}</span>
           </div>
           <h1 className="font-display text-4xl lg:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
             {p.name} Privacy Policy

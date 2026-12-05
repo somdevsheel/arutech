@@ -66,7 +66,7 @@ export default function Process() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="animate-on-scroll inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 border border-orange-200 mb-5">
-            <span className="text-xs font-mono text-orange-600 tracking-widest font-semibold uppercase">Our Approach</span>
+            <span className="text-xs font-mono text-orange-700 tracking-widest font-semibold uppercase">Our Approach</span>
           </div>
           <h2 className="animate-on-scroll delay-100 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
             A Process That{" "}

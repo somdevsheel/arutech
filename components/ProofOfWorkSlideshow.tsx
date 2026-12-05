@@ -69,7 +69,7 @@ export default function ProofOfWorkSlideshow() {
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-mono text-violet-600 uppercase tracking-widest font-semibold">Proof of Work</span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Real Campaign Results</h2>
-          <p className="text-gray-600 leading-relaxed text-justify">
+          <p className="text-gray-600 leading-relaxed">
             Actual campaign data from real client accounts — from app install campaigns to e-commerce sales — showing the performance we consistently deliver for our clients.
           </p>
         </div>

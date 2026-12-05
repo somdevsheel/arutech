@@ -1,4 +1,5 @@
 "use client";
+import { optimizeImage } from "@/lib/images";
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
@@ -160,7 +161,7 @@ export default function CourseCatalog({ courses, categories }: { courses: Course
               {/* Thumbnail */}
               <div className="aspect-video bg-gradient-to-br from-orange-100 to-amber-50 relative overflow-hidden flex-shrink-0">
                 {course.thumbnail ? (
-                  <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={optimizeImage(course.thumbnail, 800)} loading="lazy" alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-5xl">🎓</div>
                 )}
@@ -182,7 +183,7 @@ export default function CourseCatalog({ courses, categories }: { courses: Course
 
               <div className="p-5 flex flex-col flex-1">
                 {course.category && (
-                  <span className="text-[10px] font-bold text-orange-600 uppercase tracking-widest">{course.category}</span>
+                  <span className="text-[10px] font-bold text-orange-700 uppercase tracking-widest">{course.category}</span>
                 )}
                 <h3 className="font-display text-sm font-bold text-gray-900 mt-1 mb-1.5 line-clamp-2 group-hover:text-orange-600 transition-colors leading-snug">
                   {course.title}

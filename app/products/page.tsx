@@ -3,14 +3,15 @@ import Link from "next/link";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingTab from "@/components/FloatingTab";
+import { pageMeta } from "@/lib/seo";
 import { products, statusLabel, statusClasses, accentClasses } from "@/lib/products";
 
-export const metadata: Metadata = {
-  title: "Our Products | Arutech Consultancy Services LLP",
+export const metadata: Metadata = pageMeta({
+  path: "/products",
+  title: "Our Products – Apps & AI Tools",
   description:
-    "Apps built and launched by Arutech — Freenoo free PDF tools, Instachat social app and Moneto AI Terminal. See what each product does and read its privacy policy.",
-  alternates: { canonical: "https://arutechconsultancy.com/products" },
-};
+    "Apps and AI built by Arutech: GPS Camera, Freenoo PDF tools, Prajna AI, Instachat and Moneto. See what each does and read its privacy policy.",
+});
 
 export default function ProductsPage() {
   return (
@@ -21,7 +22,7 @@ export default function ProductsPage() {
       <section className="pt-32 pb-12 px-6 bg-gradient-to-br from-orange-50 via-white to-amber-50/40">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 border border-orange-200 mb-6">
-            <span className="text-xs font-mono text-orange-600 tracking-widest font-semibold uppercase">Our Products</span>
+            <span className="text-xs font-mono text-orange-700 tracking-widest font-semibold uppercase">Our Products</span>
           </div>
           <h1 className="font-display text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-5 tracking-tight">
             Apps We&apos;ve <span className="text-orange-500">Built</span>

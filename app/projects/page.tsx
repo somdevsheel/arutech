@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingTab from "@/components/FloatingTab";
 
-export const metadata: Metadata = {
-  title: "Projects | Arutech Consultancy Services LLP",
-  description: "Explore Arutech's portfolio of delivered projects across AI/ML, cloud infrastructure, web apps, and mobile development.",
-  alternates: { canonical: "https://arutechconsultancy.com/projects" },
-};
+export const metadata: Metadata = pageMeta({
+  path: "/projects",
+  title: "Projects & Portfolio",
+  description:
+    "Explore Arutech's portfolio of delivered projects across AI/ML, cloud infrastructure, web apps, and mobile development.",
+});
 
 const projects = [
   {
@@ -76,7 +78,7 @@ export default function Projects() {
       <section className="pt-32 pb-16 px-6 bg-gradient-to-br from-orange-50 via-white to-white">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 border border-orange-200 mb-6">
-            <span className="text-xs font-mono text-orange-600 tracking-widest font-semibold uppercase">Selected Work</span>
+            <span className="text-xs font-mono text-orange-700 tracking-widest font-semibold uppercase">Selected Work</span>
           </div>
           <h1 className="font-display text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-5 tracking-tight">
             Projects We&apos;re{" "}
@@ -99,7 +101,7 @@ export default function Projects() {
               <span className={`inline-block px-2.5 py-1 text-xs font-semibold rounded-full ${project.badge} mb-4`}>
                 {project.category}
               </span>
-              <h3 className="font-display text-lg font-bold text-gray-900 mb-3 leading-snug">{project.title}</h3>
+              <h2 className="font-display text-lg font-bold text-gray-900 mb-3 leading-snug">{project.title}</h2>
               <p className="text-gray-600 text-sm leading-relaxed mb-5">{project.description}</p>
               <div className="flex flex-wrap gap-2 mb-5">
                 {project.tags.map((tag) => (

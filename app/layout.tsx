@@ -3,6 +3,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
 import CookieBanner from "@/components/cookie-banner";
+import ProductLinkTracker from "@/components/ProductLinkTracker";
 
 const BASE_URL = "https://arutechconsultancy.com";
 const GA_ID = "G-PZ2FZVD9DN";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
     default: "Arutech Consultancy Services LLP | AI, Cloud & Web App Development India",
-    template: "%s | Arutech Consultancy Services LLP",
+    template: "%s | Arutech",
   },
   description:
     "Arutech Consultancy Services LLP delivers expert AI/ML solutions, cloud deployment, React web development & React Native mobile apps in India. 50+ projects delivered. Get a free consultation today.",
@@ -63,14 +64,7 @@ export const metadata: Metadata = {
     title: "Arutech Consultancy | AI, Cloud & Web Development India",
     description:
       "Expert AI/ML solutions, cloud deployment, React web & React Native mobile app development. Build smarter, deploy faster with Arutech.",
-    images: [
-      {
-        url: `${BASE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Arutech Consultancy Services LLP",
-      },
-    ],
+    // Image comes from app/opengraph-image.tsx
   },
   twitter: {
     card: "summary_large_image",
@@ -79,7 +73,7 @@ export const metadata: Metadata = {
     title: "Arutech Consultancy | AI, Cloud & Web Development India",
     description:
       "Expert AI/ML solutions, cloud deployment, React web & React Native mobile development.",
-    images: [`${BASE_URL}/og-image.png`],
+    images: ["/opengraph-image"],
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "",
@@ -96,7 +90,7 @@ const schemaOrg = JSON.stringify({
   email: "hello@arutechconsultancy.com",
   sameAs: [
     "https://www.facebook.com/arutechconsultancy",
-    "https://www.youtube.com/@ArutechConsultancy",
+    "https://www.youtube.com/@ArutechConsultancyServices",
     "https://www.instagram.com/arutech_consultancy",
     "https://www.linkedin.com/company/arutech-consultancy",
     "https://x.com/arutech_consult",
@@ -112,44 +106,6 @@ const schemaWebsite = JSON.stringify({
   publisher: { "@id": `${BASE_URL}/#organization` },
 });
 
-const schemaFaq = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What services does Arutech Consultancy offer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Arutech offers AI & ML solutions, cloud deployment, React web app development, and React Native Android mobile app development.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where is Arutech Consultancy based?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Arutech Consultancy Services LLP is based in India and works with clients remotely.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What products has Arutech built?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Arutech built Freenoo (free PDF tools at freenoo.com), Instachat (Android social app), and Moneto AI Terminal (coming soon).",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How can I contact Arutech Consultancy?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Contact via the form at arutechconsultancy.com/#contact or email hello@arutechconsultancy.com.",
-      },
-    },
-  ],
-});
 
 const gaScript = `
 window.dataLayer = window.dataLayer || [];
@@ -194,13 +150,13 @@ export default function RootLayout({
         {/* JSON-LD Schema */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaOrg }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaWebsite }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaFaq }} />
       </head>
       <body className="font-body antialiased transition-colors duration-300">
         <ThemeProvider>
           {children}
           <Analytics />
           <CookieBanner />
+          <ProductLinkTracker />
         </ThemeProvider>
       </body>
     </html>

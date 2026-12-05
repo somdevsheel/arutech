@@ -15,7 +15,7 @@ export default function SchemaMarkup() {
       width: 280,
       height: 96,
     },
-    image: `${BASE_URL}/og-image.png`,
+    image: `${BASE_URL}/opengraph-image`,
     description:
       "Arutech Consultancy Services LLP is an India-based technology consultancy specialising in AI/ML solutions, cloud deployment, web application development with React/Next.js, and mobile app development with React Native.",
     foundingDate: "2022",
@@ -36,7 +36,7 @@ export default function SchemaMarkup() {
     ],
     sameAs: [
       "https://www.facebook.com/arutechconsultancy",
-      "https://www.youtube.com/@ArutechConsultancy",
+      "https://www.youtube.com/@ArutechConsultancyServices",
       "https://www.instagram.com/arutech_consultancy",
       "https://www.linkedin.com/company/arutech-consultancy",
       "https://x.com/arutech_consult",
@@ -64,7 +64,7 @@ export default function SchemaMarkup() {
     "@type": "ProfessionalService",
     "@id": `${BASE_URL}/#localbusiness`,
     name: "Arutech Consultancy Services LLP",
-    image: `${BASE_URL}/og-image.png`,
+    image: `${BASE_URL}/opengraph-image`,
     url: BASE_URL,
     email: "hello@arutechconsultancy.com",
     priceRange: "$$",

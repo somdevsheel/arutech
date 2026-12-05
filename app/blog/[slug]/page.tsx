@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { marked } from "marked";
@@ -6,6 +7,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import FloatingTab from "@/components/FloatingTab";
 import clientPromise from "@/lib/mongodb";
+import { optimizeImage } from "@/lib/images";
 import { ObjectId } from "mongodb";
 
 export const dynamic = "force-dynamic";
@@ -32,11 +34,13 @@ async function getPost(slug: string): Promise<Record<string, any> | null> {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const post = await getPost(params.slug);
   if (!post) return { title: "Post Not Found" };
-  return {
-    title: `${post.title} | Arutech Blog`,
+  const meta = pageMeta({
+    path: `/blog/${params.slug}`,
+    title: post.title,
     description: post.excerpt || post.title,
-    openGraph: post.thumbnail ? { images: [post.thumbnail] } : undefined,
-  };
+    image: optimizeImage(post.thumbnail, 1200),
+  });
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article" } };
 }
 
 function formatDate(s: string) {
@@ -47,7 +51,10 @@ export default async function BlogPost({ params }: { params: { slug: string } })
   const post = await getPost(params.slug);
   if (!post) notFound();
 
-  const renderedContent = post.content ? await marked(post.content) : "";
+  // The post title is the page's only <h1>; demote any "# heading" lines inside the article to <h2>.
+  const renderedContent = post.content
+    ? (await marked(post.content)).replace(/<h1(\s|>)/g, "<h2$1").replace(/<\/h1>/g, "</h2>")
+    : "";
 
   return (
     <main className="bg-white">
@@ -63,7 +70,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
 
           {post.category && (
             <div className="mb-3">
-              <span className="text-xs font-semibold text-orange-600 uppercase tracking-widest">{post.category}</span>
+              <span className="text-xs font-semibold text-orange-700 uppercase tracking-widest">{post.category}</span>
             </div>
           )}
 
@@ -95,7 +102,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       {post.thumbnail && (
         <div className="max-w-3xl mx-auto px-6 mt-8">
           <div className="aspect-video rounded-2xl overflow-hidden bg-gray-100">
-            <img src={post.thumbnail} alt={post.title} className="w-full h-full object-cover" />
+            <img src={optimizeImage(post.thumbnail, 1400)} alt={post.title} width={1400} height={788} decoding="async" className="w-full h-full object-cover" />
           </div>
         </div>
       )}
@@ -109,7 +116,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
               dangerouslySetInnerHTML={{ __html: renderedContent }}
             />
           ) : (
-            <p className="text-gray-400 text-center py-10">Content coming soon.</p>
+            <p className="text-gray-500 text-center py-10">Content coming soon.</p>
           )}
         </div>
       </section>

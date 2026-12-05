@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/analytics";
 import { useState, FormEvent, useEffect } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -30,6 +31,7 @@ export default function Hero() {
       });
       const data = await res.json();
       if (data.success) {
+        trackLead("free_analysis_form");
         setStatus("success");
         setWebsite("");
         setEmail("");
@@ -57,7 +59,7 @@ export default function Hero() {
           {/* Badge */}
           <div className="animate-on-scroll inline-flex items-center gap-2 px-3 py-2 rounded-full bg-orange-100 border border-orange-200 mb-8 max-w-full">
             <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse-slow flex-shrink-0" />
-            <span className="text-[10px] sm:text-xs font-mono text-orange-600 tracking-wider sm:tracking-widest font-semibold uppercase">
+            <span className="text-[10px] sm:text-xs font-mono text-orange-700 tracking-wider sm:tracking-widest font-semibold uppercase">
               AI · Cloud · Web · Mobile · PPC · DM
             </span>
           </div>

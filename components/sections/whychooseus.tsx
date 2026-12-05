@@ -135,19 +135,6 @@ export default function WhyChooseUs() {
               ))}
             </div>
 
-            {/* Stats strip */}
-            <div className="grid grid-cols-3 gap-3 mt-6 p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10">
-              {[
-                { value: "21+", label: "Projects Delivered" },
-                { value: "99%", label: "Client Satisfaction" },
-                { value: "3+",  label: "Years of Expertise" },
-              ].map((s) => (
-                <div key={s.label} className="text-center">
-                  <p className="font-display text-xl sm:text-2xl font-bold text-white">{s.value}</p>
-                  <p className="text-[10px] sm:text-xs text-gray-500 mt-0.5 leading-tight">{s.label}</p>
-                </div>
-              ))}
-            </div>
           </div>
 
         </div>

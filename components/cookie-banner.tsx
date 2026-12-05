@@ -51,17 +51,17 @@ export default function CookieBanner() {
                   <p className="text-gray-700 text-sm leading-relaxed">
                     <span className="font-semibold text-gray-900">We use cookies</span>{" "}
                     to remember your preferences and improve your experience. See our{" "}
-                    <Link href="/privacy-policy" className="text-orange-500 hover:text-orange-600 underline underline-offset-2 transition-colors">
+                    <Link href="/privacy-policy" className="text-orange-700 hover:text-orange-800 underline underline-offset-2 transition-colors">
                       Privacy Policy
                     </Link>{" "}
                     and{" "}
-                    <Link href="/cookie-policy" className="text-orange-500 hover:text-orange-600 underline underline-offset-2 transition-colors">
+                    <Link href="/cookie-policy" className="text-orange-700 hover:text-orange-800 underline underline-offset-2 transition-colors">
                       Cookie Policy
                     </Link>.
                   </p>
                   <button
                     onClick={() => setShowDetails(true)}
-                    className="text-xs text-gray-400 hover:text-gray-600 transition-colors mt-1 flex items-center gap-1"
+                    className="text-xs text-gray-500 hover:text-gray-700 transition-colors mt-1 flex items-center gap-1"
                   >
                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -75,7 +75,7 @@ export default function CookieBanner() {
               <div className="flex items-center gap-2 flex-shrink-0 w-full sm:w-auto">
                 <button
                   onClick={handleDecline}
-                  className="flex-1 sm:flex-none px-4 py-2 text-xs font-medium text-gray-500 hover:text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition-all"
+                  className="flex-1 sm:flex-none px-4 py-2 text-xs font-medium text-gray-600 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition-all"
                 >
                   Decline
                 </button>
@@ -100,7 +100,7 @@ export default function CookieBanner() {
                 </div>
                 <button
                   onClick={() => setShowDetails(false)}
-                  className="text-gray-400 hover:text-gray-600 transition-colors"
+                  className="text-gray-500 hover:text-gray-700 transition-colors"
                   aria-label="Collapse"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -126,12 +126,12 @@ export default function CookieBanner() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-gray-100">
-                <p className="text-[11px] text-gray-400">
+                <p className="text-[11px] text-gray-500">
                   We do not use advertising or tracking cookies.{" "}
-                  <Link href="/cookie-policy" className="text-orange-500 hover:text-orange-600 underline underline-offset-2">Full Cookie Policy →</Link>
+                  <Link href="/cookie-policy" className="text-orange-700 hover:text-orange-800 underline underline-offset-2">Full Cookie Policy →</Link>
                 </p>
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <button onClick={handleDecline} className="px-4 py-2 text-xs font-medium text-gray-500 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition-all">Decline Optional</button>
+                  <button onClick={handleDecline} className="px-4 py-2 text-xs font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition-all">Decline Optional</button>
                   <button onClick={handleAccept} className="px-5 py-2 text-xs font-semibold text-white bg-orange-500 hover:bg-orange-600 rounded-lg transition-all shadow-md shadow-orange-200">Accept All</button>
                 </div>
               </div>

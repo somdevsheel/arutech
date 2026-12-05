@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/navbar";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, serviceSchema, breadcrumbSchema } from "@/lib/seo";
 import Footer from "@/components/footer";
 import FloatingTab from "@/components/FloatingTab";
 import Contact from "@/components/sections/contact";
 
-export const metadata: Metadata = {
-  title: "Mobile App Development Company | Android, iOS & Flutter Apps",
-  description: "Build high-performance Android, iOS, and cross-platform mobile apps with Arutech. Custom mobile app development services for startups, SMEs, and enterprises across India.",
+const PATH = "/services/mobile-app-development";
+const TITLE = "Mobile App Development – Android & iOS";
+const DESCRIPTION =
+  "Android, iOS and cross-platform mobile apps built by Arutech for startups, SMEs and enterprises across India. Fast, secure and scalable.";
+
+export const metadata: Metadata = pageMeta({
+  path: PATH,
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: ["Mobile App Development", "App Development Company", "Mobile Application Development", "App Development Services", "Flutter App Development", "React Native App Development", "Android App Development", "iOS App Development", "Cross Platform App Development", "Custom App Development"],
-  alternates: { canonical: "https://arutechconsultancy.com/services/mobile-app-development" },
-};
+});
 
 const whyReasons = [
   { icon: "📱", title: "Reach Billions of Users", desc: "With 6.8 billion smartphone users globally, a mobile app puts your business in the pocket of your audience 24/7." },
@@ -77,6 +84,12 @@ const faqs = [
 export default function MobileAppDevelopment() {
   return (
     <main className="bg-white">
+      <JsonLd
+        data={[
+          serviceSchema({ path: PATH, name: "Mobile App Development", serviceType: "Mobile App Development", description: DESCRIPTION }),
+          breadcrumbSchema([["Home", "/"], ["Services", "/#services"], ["Mobile App Development", PATH]]),
+        ]}
+      />
       <Navbar />
       <FloatingTab />
 
@@ -90,7 +103,7 @@ export default function MobileAppDevelopment() {
             Build High-Performance Mobile Apps That{" "}
             <span className="text-orange-500">Drive Business Growth</span>
           </h1>
-          <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-8 text-justify">
+          <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-8">
             Transform your ideas into powerful Android, iOS, and cross-platform mobile applications designed to engage users, streamline operations, and accelerate business growth.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -109,7 +122,7 @@ export default function MobileAppDevelopment() {
       <section className="py-16 lg:py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono text-orange-500 uppercase tracking-widest font-semibold">Why Mobile?</span>
+            <span className="text-xs font-mono text-orange-700 uppercase tracking-widest font-semibold">Why Mobile?</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Why Invest in Mobile App Development?</h2>
             <p className="text-gray-600 leading-relaxed text-center">Discover how a custom mobile application can improve customer engagement, increase operational efficiency, and create new revenue opportunities for your business.</p>
           </div>
@@ -118,7 +131,7 @@ export default function MobileAppDevelopment() {
               <div key={r.title} className="p-6 rounded-2xl bg-orange-50 border border-orange-100 hover:shadow-md transition-shadow">
                 <div className="text-3xl mb-4">{r.icon}</div>
                 <h3 className="font-display text-base font-bold text-gray-900 mb-2">{r.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed text-justify">{r.desc}</p>
+                <p className="text-gray-600 text-sm leading-relaxed">{r.desc}</p>
               </div>
             ))}
           </div>
@@ -129,16 +142,16 @@ export default function MobileAppDevelopment() {
       <section className="py-16 lg:py-20 px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono text-orange-500 uppercase tracking-widest font-semibold">What We Offer</span>
+            <span className="text-xs font-mono text-orange-700 uppercase tracking-widest font-semibold">What We Offer</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Our Mobile App Development Services</h2>
-            <p className="text-gray-600 leading-relaxed text-justify">From strategy and design to development, testing, deployment, and ongoing support, we provide end-to-end mobile app development solutions tailored to your business needs.</p>
+            <p className="text-gray-600 leading-relaxed">From strategy and design to development, testing, deployment, and ongoing support, we provide end-to-end mobile app development solutions tailored to your business needs.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {ourServices.map((s) => (
               <div key={s.title} className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
                 <div className="text-3xl mb-3">{s.icon}</div>
                 <h3 className="font-display text-base font-bold text-gray-900 mb-2">{s.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed text-justify">{s.desc}</p>
+                <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -149,9 +162,9 @@ export default function MobileAppDevelopment() {
       <section className="py-16 lg:py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
           <div>
-            <span className="text-xs font-mono text-orange-500 uppercase tracking-widest font-semibold">Solutions</span>
+            <span className="text-xs font-mono text-orange-700 uppercase tracking-widest font-semibold">Solutions</span>
             <h2 className="font-display text-3xl font-bold text-gray-900 mt-3 mb-4">Mobile App Solutions We Build</h2>
-            <p className="text-gray-600 leading-relaxed mb-6 text-justify">We develop scalable, secure, and feature-rich mobile applications across multiple industries and business models.</p>
+            <p className="text-gray-600 leading-relaxed mb-6">We develop scalable, secure, and feature-rich mobile applications across multiple industries and business models.</p>
             <div className="grid grid-cols-2 gap-2">
               {solutions.map((s) => (
                 <div key={s} className="flex items-center gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-100">
@@ -162,9 +175,9 @@ export default function MobileAppDevelopment() {
             </div>
           </div>
           <div>
-            <span className="text-xs font-mono text-orange-500 uppercase tracking-widest font-semibold">Platforms</span>
+            <span className="text-xs font-mono text-orange-700 uppercase tracking-widest font-semibold">Platforms</span>
             <h2 className="font-display text-3xl font-bold text-gray-900 mt-3 mb-4">Platforms We Specialise In</h2>
-            <p className="text-gray-600 leading-relaxed mb-6 text-justify">Build once, scale everywhere. We create native and cross-platform mobile applications using modern frameworks and technologies.</p>
+            <p className="text-gray-600 leading-relaxed mb-6">Build once, scale everywhere. We create native and cross-platform mobile applications using modern frameworks and technologies.</p>
             <div className="space-y-3">
               {platforms.map((p) => (
                 <div key={p.name} className={`p-4 rounded-xl border ${p.color}`}>
@@ -181,7 +194,7 @@ export default function MobileAppDevelopment() {
       <section className="py-16 lg:py-20 px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-mono text-orange-500 uppercase tracking-widest font-semibold">How We Work</span>
+            <span className="text-xs font-mono text-orange-700 uppercase tracking-widest font-semibold">How We Work</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Our Mobile App Development Process</h2>
             <p className="text-gray-600 leading-relaxed text-center">A transparent, agile development process that ensures faster delivery, high-quality code, and exceptional user experiences.</p>
           </div>
@@ -190,7 +203,7 @@ export default function MobileAppDevelopment() {
               <div key={step.num} className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm">
                 <span className="font-mono text-2xl font-bold text-orange-400">{step.num}</span>
                 <h3 className="font-display text-base font-bold text-gray-900 mt-2 mb-2">{step.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed text-justify">{step.desc}</p>
+                <p className="text-gray-500 text-sm leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -203,7 +216,7 @@ export default function MobileAppDevelopment() {
           <div>
             <span className="text-xs font-mono text-orange-400 uppercase tracking-widest font-semibold">App Features</span>
             <h2 className="font-display text-3xl font-bold text-white mt-3 mb-4">Features That Make Your App Stand Out</h2>
-            <p className="text-gray-400 leading-relaxed mb-6 text-justify">Every application is designed with performance, security, usability, and scalability at its core.</p>
+            <p className="text-gray-400 leading-relaxed mb-6">Every application is designed with performance, security, usability, and scalability at its core.</p>
             <div className="grid grid-cols-2 gap-2">
               {features.map((f) => (
                 <div key={f} className="flex items-center gap-2 p-3 rounded-lg bg-white/5 border border-white/10">
@@ -216,7 +229,7 @@ export default function MobileAppDevelopment() {
           <div>
             <span className="text-xs font-mono text-orange-400 uppercase tracking-widest font-semibold">Tech Stack</span>
             <h2 className="font-display text-3xl font-bold text-white mt-3 mb-4">Technologies We Use</h2>
-            <p className="text-gray-400 leading-relaxed mb-6 text-justify">We leverage the latest programming languages, frameworks, and cloud platforms to build future-ready mobile applications.</p>
+            <p className="text-gray-400 leading-relaxed mb-6">We leverage the latest programming languages, frameworks, and cloud platforms to build future-ready mobile applications.</p>
             <div className="flex flex-wrap gap-2">
               {technologies.map((t) => (
                 <span key={t} className="px-3 py-1.5 text-sm font-medium text-white bg-white/10 border border-white/20 rounded-lg">{t}</span>
@@ -230,7 +243,7 @@ export default function MobileAppDevelopment() {
       <section className="py-16 lg:py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-mono text-orange-500 uppercase tracking-widest font-semibold">Industries</span>
+            <span className="text-xs font-mono text-orange-700 uppercase tracking-widest font-semibold">Industries</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Industries We Serve</h2>
             <p className="text-gray-600 leading-relaxed text-center">Our experience spans startups, SMEs, and enterprises across diverse industries with customised mobile solutions for every business.</p>
           </div>
@@ -246,9 +259,9 @@ export default function MobileAppDevelopment() {
       <section className="py-16 lg:py-20 px-6 bg-gray-50">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-mono text-orange-500 uppercase tracking-widest font-semibold">FAQ</span>
+            <span className="text-xs font-mono text-orange-700 uppercase tracking-widest font-semibold">FAQ</span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-3 mb-4">Frequently Asked Questions</h2>
-            <p className="text-gray-600 text-justify">Get answers to common questions about mobile app development, timelines, costs, technologies, and project delivery.</p>
+            <p className="text-gray-600">Get answers to common questions about mobile app development, timelines, costs, technologies, and project delivery.</p>
           </div>
           <div className="space-y-3">
             {faqs.map((faq) => (
@@ -257,7 +270,7 @@ export default function MobileAppDevelopment() {
                   {faq.q}
                   <svg className="w-5 h-5 text-orange-400 flex-shrink-0 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                 </summary>
-                <p className="px-5 pb-5 text-gray-600 text-sm leading-relaxed text-justify">{faq.a}</p>
+                <p className="px-5 pb-5 text-gray-600 text-sm leading-relaxed">{faq.a}</p>
               </details>
             ))}
           </div>

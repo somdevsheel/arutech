@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { optimizeImage } from "@/lib/images";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/navbar";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: { courseId: string 
   return {
     title: `${course.title} | Arutech Learning`,
     description: course.description || `Learn ${course.title} with Arutech`,
-    openGraph: course.thumbnail ? { images: [course.thumbnail] } : undefined,
+    openGraph: course.thumbnail ? { images: [optimizeImage(course.thumbnail, 1200)!] } : undefined,
   };
 }
 
@@ -297,7 +298,7 @@ function CourseCard({
     <div className={`bg-gray-900 border border-white/8 rounded-2xl overflow-hidden shadow-2xl shadow-black/40 ${sticky ? "sticky top-24" : ""}`}>
       {course.thumbnail && (
         <div className="aspect-video overflow-hidden bg-gray-800">
-          <img src={course.thumbnail} alt={course.title} className="w-full h-full object-cover" />
+          <img src={optimizeImage(course.thumbnail, 1400)} alt={course.title} className="w-full h-full object-cover" />
         </div>
       )}
       <div className="p-6">
