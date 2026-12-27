@@ -73,7 +73,7 @@ export const products: Product[] = [
     appCategory: "GameApplication",
     os: "Android",
     tagline: "Collect pearls, unlock jellyfish and beat your best score",
-    status: "coming-soon",
+    status: "live",
     accent: "pink",
     iconUrl: "/icons/pearl-drift.png",
     description:
@@ -89,7 +89,7 @@ export const products: Product[] = [
       "Check your daily challenge progress and try out newly unlocked jellyfish.",
     ],
     tags: ["Android", "Casual Game", "Daily Challenges", "No Account"],
-    links: {},
+    links: { playStore: "https://play.google.com/store/apps/details?id=com.arutechconsultancy.pearldrift" },
     privacyPolicy: {
       lastUpdated: "December 27, 2026",
       contactInstructions: "Contact Arutech Team at hello@arutechconsultancy.com for access, correction or deletion requests, or if you are concerned about a child's data. Please identify Pearl Drift and describe your request without sending passwords or payment details.",
