@@ -52,6 +52,7 @@ export type Product = {
   /** Present only once the app has a published privacy policy. */
   privacyPolicy?: {
     lastUpdated: string;
+    contactInstructions?: string;
     sections: PolicySection[];
   };
 };
@@ -64,6 +65,68 @@ export const statusLabel: Record<ProductStatus, string> = {
 };
 
 export const products: Product[] = [
+  {
+    slug: "pearl-drift",
+    name: "Pearl Drift",
+    seoTitle: "Pearl Drift – Jellyfish Game for Android",
+    seoDescription: "Collect pearls, unlock jellyfish and take on daily challenges in Pearl Drift for Android. Play without an account.",
+    appCategory: "GameApplication",
+    os: "Android",
+    tagline: "Collect pearls, unlock jellyfish and beat your best score",
+    status: "coming-soon",
+    accent: "pink",
+    iconUrl: "/icons/pearl-drift.png",
+    description:
+      "Choose a jellyfish and dive in. Collect pearls as you play, try a daily challenge or see how far you can push your best score. Pearl Drift saves your progress on your phone without requiring an account.",
+    features: [
+      { title: "Jellyfish collection", description: "Unlock new jellyfish and choose your favourite for the next game." },
+      { title: "Daily challenges", description: "Take on a new challenge each day and track your progress." },
+      { title: "Optional rewards", description: "Watch a rewarded ad for a revive or double pearls, or skip the bonus." },
+    ],
+    howItWorks: [
+      "Choose a jellyfish and start playing without signing up.",
+      "Collect pearls and try to beat your best score.",
+      "Check your daily challenge progress and try out newly unlocked jellyfish.",
+    ],
+    tags: ["Android", "Casual Game", "Daily Challenges", "No Account"],
+    links: {},
+    privacyPolicy: {
+      lastUpdated: "December 27, 2026",
+      contactInstructions: "Contact Arutech Team at hello@arutechconsultancy.com for access, correction or deletion requests, or if you are concerned about a child's data. Please identify Pearl Drift and describe your request without sending passwords or payment details.",
+      sections: [
+        {
+          title: "1. Pearl Drift for Android · Version 1.3",
+          paragraphs: ["This policy covers Pearl Drift for Android (com.arutechconsultancy.pearldrift), published by Arutech Team. You can play without creating an account."],
+        },
+        {
+          title: "2. What stays on your phone",
+          paragraphs: ["The game stores your best score, pearls, unlocked and selected jellyfish, daily challenge progress and sound settings on your device. The game does not send these records to an Arutech leaderboard or account server. Clearing app storage removes your local progress, including unlocks. Device backups may restore settings or progress."],
+        },
+        {
+          title: "3. Advertising and data sharing",
+          paragraphs: [
+            "We use Google AdMob to display menu banners, occasional ads between games and optional ads for a revive or double pearls. You can decline a rewarded ad and continue playing without the bonus. Other ad formats may still appear.",
+            "When the ad service runs, the Google Mobile Ads SDK can automatically collect and share information with Google and advertising partners to deliver and measure ads, analyse performance and detect fraud. This includes",
+          ],
+          bullets: [
+            "IP address, which can indicate approximate location",
+            "App and ad interactions, such as launches, taps and video views",
+            "Crash logs, diagnostics and performance information",
+            "Advertising ID, app set ID and other device or account identifiers where applicable",
+          ],
+          note: "Google encrypts this SDK data in transit. Depending on your location, settings and consent choices, ads may be personalised. Google’s consent tools may store your privacy preferences on your device. When available, choose Ad privacy on the home screen to review or change them. You can also manage your advertising ID in Android settings.",
+        },
+        {
+          title: "4. Retention and deletion",
+          paragraphs: ["Local game records remain until cleared or overwritten. Clearing them does not delete information already processed by Google or its partners. Google describes how it uses data in apps that use Google services and explains its retention practices. Other advertising partners may have their own retention periods."],
+          links: [
+            { label: "Apps that use Google services", href: "https://policies.google.com/technologies/partner-sites" },
+            { label: "Google’s retention practices", href: "https://policies.google.com/technologies/retention" },
+          ],
+        },
+      ],
+    },
+  },
   {
     slug: "gps-camera",
     name: "GPS Camera",

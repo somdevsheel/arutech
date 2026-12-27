@@ -264,6 +264,19 @@ export default function Products() {
           </div>
         </div>
 
+        <div className="animate-on-scroll mb-6 flex flex-col sm:flex-row sm:items-center gap-5 rounded-2xl border border-pink-200 bg-gradient-to-r from-pink-50 to-white p-7 shadow-sm">
+          <Image src="/icons/pearl-drift.png" alt="Pearl Drift jellyfish" width={88} height={88} className="rounded-2xl" />
+          <div className="flex-1">
+            <span className="text-xs font-semibold text-pink-700">ANDROID · COMING SOON</span>
+            <h3 className="font-display text-2xl font-bold text-gray-900">Pearl Drift</h3>
+            <p className="mt-1 text-sm text-gray-600">Collect pearls, unlock jellyfish and take on daily challenges.</p>
+          </div>
+          <div className="flex flex-wrap gap-4 text-sm font-semibold text-pink-700">
+            <a href="/products/pearl-drift" className="hover:underline">Know more</a>
+            <a href="/products/pearl-drift/privacy-policy" className="hover:underline">Privacy Policy</a>
+          </div>
+        </div>
+
         {/* Instachat + coming soon row */}
         <div className="grid lg:grid-cols-5 gap-6 mb-6">
           {/* Instachat */}

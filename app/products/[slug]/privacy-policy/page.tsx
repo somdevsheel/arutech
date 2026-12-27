@@ -79,7 +79,7 @@ export default function ProductPrivacyPolicy({ params }: { params: { slug: strin
             <h2 className="font-display text-xl font-semibold text-gray-900 border-b border-gray-200 pb-2">
               {policy.sections.length + 1}. Contact Us
             </h2>
-            <p className="text-gray-600 text-sm leading-relaxed">If you have any questions about this Privacy Policy, please contact us:</p>
+            <p className="text-gray-600 text-sm leading-relaxed">{policy.contactInstructions ?? "If you have any questions about this Privacy Policy, please contact us:"}</p>
             <div className="p-5 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-600 space-y-1">
               <p className="font-semibold text-gray-900">Arutech Consultancy Services LLP</p>
               <p>Email: <a href="mailto:hello@arutechconsultancy.com" className="text-orange-500 hover:underline">hello@arutechconsultancy.com</a></p>
